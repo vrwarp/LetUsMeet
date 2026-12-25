@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const DEFAULT_TITLE = "LetUsMeet — Private group scheduling that just works";
+const DEFAULT_TITLE = "LetUsMeet — Private group scheduling";
 
 /**
  * Sets `document.title` to the provided value for the lifetime of the

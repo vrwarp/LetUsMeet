@@ -88,7 +88,7 @@ function MatrixTable({
                     disabled={!isReady || finalizing === slot.id}
                     className="focus-ring mt-2 text-[10px] md:text-xs font-black bg-brand-green text-white px-3 py-1 rounded-full uppercase hover:bg-brand-green-dark transition-all hover:scale-105 active:scale-95 shadow-sm disabled:opacity-50"
                   >
-                    {finalizing === slot.id ? "..." : "Confirm"}
+                    {finalizing === slot.id ? "…" : "Confirm"}
                   </button>
                 )}
               </th>
@@ -131,7 +131,7 @@ function MatrixTable({
         </tbody>
         <tfoot className="bg-neutral-50 font-black">
           <tr>
-            <th scope="row" className="p-4 text-left sticky left-0 bg-neutral-50 z-10 border-r border-neutral-100 uppercase text-xs">TOTAL</th>
+            <th scope="row" className="p-4 text-left sticky left-0 bg-neutral-50 z-10 border-r border-neutral-100 uppercase text-xs">Total</th>
             {sortedSlots.map(slot => (
               <td key={slot.id} className={`${isCompact ? 'p-1' : 'p-2'} md:p-4 text-center min-w-[64px] max-w-[100px] md:min-w-[120px] md:max-w-[180px] ${finalizedSlotId === slot.id ? 'bg-brand-green-light/50' : ''}`}>
                 <div data-testid={`total-${slot.id}`} className="flex items-center justify-center gap-1 font-bold text-base md:text-lg">

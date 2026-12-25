@@ -98,8 +98,8 @@ export default function VotePollPage() {
 
   useDocumentTitle(
     pollState?.metadata?.title
-      ? `${pollState.metadata.title} — Vote — LetUsMeet`
-      : "Vote on a poll — LetUsMeet"
+      ? `${pollState.metadata.title} — Respond — LetUsMeet`
+      : "Respond to a poll — LetUsMeet"
   );
 
   // 1. Initialize Crypto and Subscribe
@@ -112,7 +112,7 @@ export default function VotePollPage() {
     if (!b64Key) {
       // Async init: load/error state is set from this init path; cannot derive in render.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setInitError("This link is missing the part that unlocks the poll. Ask the organizer to resend the full link.");
+      setInitError("This link is missing its decryption key, so this poll can't be unlocked. Ask the organizer to resend the full link.");
       setIsLoading(false);
       return;
     }
@@ -151,7 +151,7 @@ export default function VotePollPage() {
       } catch (err) {
         console.error("Initialization failed", err);
         if (mounted) {
-          setInitError("We couldn't securely open this poll. Refresh the page to try again.");
+          setInitError("We couldn't open this poll. Check your connection and try again.");
           setIsLoading(false);
         }
       }
@@ -277,7 +277,7 @@ export default function VotePollPage() {
     }
     
     if (!session || !pollId) {
-      setError("Still getting things ready — give it a second and try again.");
+      setError("Still getting things ready. Wait a moment and try again.");
       return;
     }
 
@@ -303,7 +303,7 @@ export default function VotePollPage() {
       await session.appendEvent(action);
 
       localStorage.removeItem(`draft_${pollId}`);
-      toast({ variant: "success", message: "Response saved — you can edit anytime." });
+      toast({ variant: "success", message: "Response saved. You can update it anytime." });
       navigate(`/poll/${pollId}/results${window.location.search}${window.location.hash}`);
     } catch (err) {
       console.error("Vote submission failed:", err);
@@ -330,7 +330,7 @@ export default function VotePollPage() {
       toast({ variant: "success", message: "Your response was retracted." });
       navigate(`/poll/${pollId}/results${window.location.search}${window.location.hash}`);
     } catch {
-      setError("Failed to retract vote.");
+      setError("We couldn't retract your response. Try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -351,7 +351,7 @@ export default function VotePollPage() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center">
         <Lock className="w-16 h-16 text-neutral-300 mx-auto mb-6" aria-hidden="true" />
-        <h1 className="text-2xl font-bold text-neutral-800 mb-4">Privacy Protected</h1>
+        <h1 className="text-2xl font-bold text-neutral-800 mb-4">Can't unlock this poll</h1>
         <p className="text-neutral-600 text-lg mb-8">{initError || "This poll is private. Open it using the full link the organizer shared with you."}</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           {initError && !isMissingKey && (
@@ -364,7 +364,7 @@ export default function VotePollPage() {
               Retry
             </button>
           )}
-          <Link to="/" className={initError && !isMissingKey ? "px-6 py-3 rounded-xl font-bold border border-neutral-200 text-neutral-700 hover:bg-neutral-50 transition-colors inline-block" : "btn-primary-green inline-block"}>Return to Home</Link>
+          <Link to="/" className={initError && !isMissingKey ? "px-6 py-3 rounded-xl font-bold border border-neutral-200 text-neutral-700 hover:bg-neutral-50 transition-colors inline-block" : "btn-primary-green inline-block"}>Back to home</Link>
         </div>
       </div>
     );
@@ -383,10 +383,10 @@ export default function VotePollPage() {
       <div className="max-w-md mx-auto px-4 py-20 text-center">
         <div className="bg-amber-50 rounded-3xl p-10 border border-amber-100">
           <CalendarIcon className="w-12 h-12 text-amber-500 mx-auto mb-4" aria-hidden="true" />
-          <h1 className="text-2xl font-bold text-neutral-800 mb-2">Poll Finalized</h1>
+          <h1 className="text-2xl font-bold text-neutral-800 mb-2">Time confirmed</h1>
           <p className="text-neutral-600 mb-6">The organizer has confirmed a time, so responses are now closed.</p>
           <Link to={`/poll/${pollId}/results${window.location.search}${window.location.hash}`} className="inline-block bg-brand-green text-white font-bold px-8 py-3 rounded-xl hover:bg-brand-green-dark transition-colors">
-            View Final Results
+            View results
           </Link>
         </div>
       </div>
@@ -399,7 +399,7 @@ export default function VotePollPage() {
         <div role="status" aria-live="polite" data-testid="connection-warning" className="mb-6 p-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl font-bold flex items-center justify-between gap-4 animate-in fade-in duration-300">
           <div className="flex items-center gap-2">
             <AlertTriangle className="text-amber-500 animate-pulse" size={20} aria-hidden="true" />
-            <span>Trouble connecting. We'll keep trying to reconnect...</span>
+            <span>Trouble connecting. We'll keep trying to reconnect…</span>
           </div>
           <button
             type="button"
@@ -409,7 +409,7 @@ export default function VotePollPage() {
             }}
             className="px-4 py-1.5 bg-amber-600 text-white text-xs font-black rounded-lg hover:bg-amber-700 transition-colors shadow-sm"
           >
-            Retry Now
+            Retry now
           </button>
         </div>
       )}
@@ -464,7 +464,7 @@ export default function VotePollPage() {
                             className="group/btn relative flex items-center gap-2 px-6 py-2.5 bg-neutral-100 hover:bg-neutral-200 active:scale-95 transition-all rounded-full border border-neutral-200 shadow-lg"
                           >
                             <span className="text-[11px] font-black uppercase tracking-[0.2em] text-neutral-600 group-hover/btn:text-brand-green-dark transition-colors">
-                              {isDescriptionExpanded ? 'Show Less' : 'Show More'}
+                              {isDescriptionExpanded ? 'Show less' : 'Show more'}
                             </span>
                             <div className={`transition-transform duration-500 ${isDescriptionExpanded ? 'rotate-180' : ''}`}>
                               <ChevronDown size={14} className="text-neutral-600 group-hover/btn:text-brand-green-dark" aria-hidden="true" />
@@ -569,7 +569,7 @@ export default function VotePollPage() {
                 className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-indigo-600 text-white rounded-xl font-bold text-sm hover:bg-indigo-700 transition-all shadow-md shadow-indigo-200 whitespace-nowrap"
               >
                 <Plus size={16} aria-hidden="true" />
-                Submit New Response
+                Submit new response
               </button>
             </div>
           </div>
@@ -602,7 +602,7 @@ export default function VotePollPage() {
         <section className="bg-white rounded-3xl p-8 border border-neutral-100 shadow-xl shadow-indigo-100/20">
           <h2 className="text-2xl font-bold text-neutral-800 mb-8 flex items-center gap-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-brand-green-light/50 text-brand-green-dark text-sm">1</span>
-            Your Availability
+            Your availability
           </h2>
           <p className="text-sm text-neutral-500 -mt-4 mb-8">Tap a time to cycle through Yes → If need be → No.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -627,7 +627,7 @@ export default function VotePollPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label htmlFor="participantName" className="block text-sm font-bold text-neutral-700 uppercase tracking-wider">
-                  Your Name
+                  Your name
                 </label>
                 <input
                   id="participantName"
@@ -643,7 +643,7 @@ export default function VotePollPage() {
               </div>
               <div className="space-y-2">
                 <label htmlFor="participantEmail" className="block text-sm font-bold text-neutral-700 uppercase tracking-wider">
-                  Email Address (Optional)
+                  Email address (optional)
                 </label>
                 <input
                   id="participantEmail"
@@ -654,10 +654,10 @@ export default function VotePollPage() {
                   className="w-full"
                   disabled={!isReady}
                 />
-                <p className="text-xs text-neutral-500">Optional — lets the organizer email you when a time is confirmed.</p>
+                <p className="text-xs text-neutral-500">Lets the organizer email you when a time is confirmed.</p>
               </div>
             </div>
-            <p className="text-xs text-neutral-500 italic">Your name is encrypted and only visible to people you share the link with.</p>
+            <p className="text-xs text-neutral-500 italic">Your response is encrypted and only visible to people with the poll link.</p>
           </div>
         </section>
         
@@ -687,7 +687,7 @@ export default function VotePollPage() {
               disabled={!isReady || isSubmitting}
               className="px-8 py-6 text-red-600 font-bold hover:bg-red-50 rounded-3xl transition-all disabled:opacity-50"
             >
-              Retract Vote
+              Retract response
             </button>
           )}
         </div>

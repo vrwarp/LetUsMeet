@@ -114,7 +114,7 @@ describe('DeviceEnrollmentGate', () => {
     await user.click(screen.getByRole('button', { name: 'Set up my passkey' }));
 
     expect(enrollMock).toHaveBeenCalled();
-    expect(await screen.findByRole('alert')).toHaveTextContent("Passkey setup was canceled. You'll need one to keep your polls encrypted — tap to try again.");
+    expect(await screen.findByRole('alert')).toHaveTextContent("Passkey setup was canceled. You'll need one to keep your polls encrypted. Try again when you're ready.");
   });
 
   it('renders children if there is a key mismatch error', () => {

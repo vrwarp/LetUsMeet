@@ -71,7 +71,7 @@ test.describe('Vote Editing and Multiple Responses', () => {
 
     // 7. Test Retraction
     await page.getByRole('button', { name: /E2E Voter Second \(/i }).click();
-    await page.getByRole('button', { name: /Retract Vote/i }).click();
+    await page.getByRole('button', { name: /Retract response/i }).click();
     await page.getByTestId('confirm-dialog-confirm').click();
 
     // Wait for results

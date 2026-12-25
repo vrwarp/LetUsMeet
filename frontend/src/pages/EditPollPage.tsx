@@ -191,7 +191,7 @@ function SortableSlotItem({
                 type="text"
                 aria-label="Slot label"
                 data-testid={`slot-label-${index}`}
-                placeholder="Label (e.g. Morning)"
+                placeholder="Label (e.g., Morning)"
                 className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-neutral-200 text-sm font-bold outline-none bg-white shadow-sm focus:ring-2 focus:ring-indigo-500/20"
                 value={slot.label || ""}
                 onChange={(e) => updateSlot(index, "label", e.target.value)}
@@ -371,7 +371,7 @@ export default function EditPollPage() {
     if (!b64Key) {
       // Async init: load/error state is set from this init path; cannot derive in render.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setError("This link is missing its key, so this poll can't be unlocked. Ask the organizer to resend the full link.");
+      setError("This link is missing its decryption key, so this poll can't be unlocked. Ask the organizer to resend the full link.");
       setIsLoading(false);
       return;
     }
@@ -427,7 +427,7 @@ export default function EditPollPage() {
         return unsubscribe;
       } catch {
         if (mounted) {
-          setError("We couldn't reach the server to open this poll — retry.");
+          setError("We couldn't reach the server to open this poll. Try again.");
           setIsLoading(false);
         }
       }
@@ -518,7 +518,7 @@ export default function EditPollPage() {
       toast({ variant: "success", message: "Changes saved." });
       navigate(`/poll/${pollId}${window.location.search}${window.location.hash}`);
     } catch {
-      setError("Failed to update poll.");
+      setError("We couldn't save your changes. Check your connection and try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -539,8 +539,8 @@ export default function EditPollPage() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center">
         <Lock className="w-16 h-16 text-neutral-300 mx-auto mb-6" aria-hidden="true" />
-        <h1 className="text-2xl font-bold text-neutral-800 mb-4">Admin Access Required</h1>
-        <p className="text-neutral-600 text-lg mb-8">{error || "You do not have the administrative key for this poll."}</p>
+        <h1 className="text-2xl font-bold text-neutral-800 mb-4">Organizer access required</h1>
+        <p className="text-neutral-600 text-lg mb-8">{error || "Only the organizer can edit this poll."}</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           {canRetry && (
             <button
@@ -552,7 +552,7 @@ export default function EditPollPage() {
               Retry
             </button>
           )}
-          <Link to={`/poll/${pollId}${window.location.search}${window.location.hash}`} className={canRetry ? "px-6 py-3 rounded-xl font-bold border border-neutral-200 text-neutral-700 hover:bg-neutral-50 transition-colors inline-block" : "btn-primary-green inline-block"}>Back to Poll</Link>
+          <Link to={`/poll/${pollId}${window.location.search}${window.location.hash}`} className={canRetry ? "px-6 py-3 rounded-xl font-bold border border-neutral-200 text-neutral-700 hover:bg-neutral-50 transition-colors inline-block" : "btn-primary-green inline-block"}>Back to poll</Link>
         </div>
       </div>
     );
@@ -566,12 +566,12 @@ export default function EditPollPage() {
         to={`/poll/${pollId}${window.location.search}${window.location.hash}`}
         className="inline-flex items-center gap-2 text-brand-green-dark font-bold mb-8"
       >
-        <ArrowLeft size={16} aria-hidden="true" /> Back to Poll
+        <ArrowLeft size={16} aria-hidden="true" /> Back to poll
       </Link>
 
       <div className="mb-10">
-        <h1 className="text-3xl font-extrabold text-neutral-900 mb-2">Edit Your Poll</h1>
-        <p className="text-neutral-500">Update the details of "{pollState.metadata!.title}"</p>
+        <h1 className="text-3xl font-extrabold text-neutral-900 mb-2">Edit poll</h1>
+        <p className="text-neutral-500">Update the details for "{pollState.metadata!.title}".</p>
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-8">
@@ -579,7 +579,7 @@ export default function EditPollPage() {
           <div className="flex flex-col gap-2">
             <label htmlFor="poll-title" className="text-sm font-bold text-neutral-700 flex items-center gap-2">
               <Type size={16} className="text-brand-green" aria-hidden="true" />
-              Poll Title
+              Poll title
             </label>
             <input
               id="poll-title"
@@ -625,7 +625,7 @@ export default function EditPollPage() {
         <div className="bg-white p-8 rounded-2xl border border-neutral-200 shadow-sm">
           <span className="text-sm font-bold text-neutral-700 flex items-center gap-2 mb-6">
             <CalendarIcon size={16} className="text-brand-green" aria-hidden="true" />
-            Time Slots
+            Time slots
           </span>
 
           <DndContext
@@ -676,7 +676,7 @@ export default function EditPollPage() {
           disabled={!isReady || isSubmitting || !title.trim() || slots.length === 0}
           className="btn-primary-green w-full py-4 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {isSubmitting ? <Loader2 className="animate-spin" aria-hidden="true" /> : <><Save size={24} aria-hidden="true" /> Save Changes</>}
+          {isSubmitting ? <Loader2 className="animate-spin" aria-hidden="true" /> : <><Save size={24} aria-hidden="true" /> Save changes</>}
         </button>
       </form>
     </div>

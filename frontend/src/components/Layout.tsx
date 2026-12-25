@@ -140,7 +140,7 @@ export default function Layout() {
       await approveDeviceAuthorization(req);
     } catch (e) {
       console.error("Failed to approve device:", e);
-      toast({ variant: "error", message: "Failed to authorize device." });
+      toast({ variant: "error", message: "We couldn't authorize that device. Try again." });
     } finally {
       setApprovingId(null);
     }
@@ -227,11 +227,11 @@ export default function Layout() {
               <Link
                 to="/create"
                 data-testid="create-poll-btn"
-                aria-label="Create Poll"
+                aria-label="Create poll"
                 className="focus-ring flex items-center justify-center gap-2 text-sm font-bold bg-brand-green text-white px-4 py-2 sm:px-6 sm:py-3 rounded-full hover:bg-brand-green-dark transition-all shadow-md hover:shadow-lg active:scale-95"
               >
                 <PlusCircle size={18} />
-                <span className="hidden sm:inline">Create Poll</span>
+                <span className="hidden sm:inline">Create poll</span>
               </Link>
             )}
 
@@ -297,7 +297,7 @@ export default function Layout() {
                               onClick={async () => {
                                 if (await askConfirm({
                                   title: "Delete your account?",
-                                  body: "This permanently erases your access to every poll you've created or joined. This can't be undone.",
+                                  body: "This permanently deletes your account and erases your access to every poll you've created or joined. This can't be undone.",
                                   confirmLabel: "Delete account",
                                   variant: "danger",
                                 })) {
@@ -312,7 +312,7 @@ export default function Layout() {
                               className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-brand-red hover:bg-brand-red/5 transition-colors"
                             >
                               <Trash2 size={18} className="text-brand-red/60" />
-                              Delete My Account
+                              Delete my account
                             </button>
 
                             <div className="h-px bg-neutral-50 my-1"></div>
@@ -322,7 +322,7 @@ export default function Layout() {
                               className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-neutral-700 hover:bg-brand-red-light/30 hover:text-brand-red transition-colors"
                             >
                               <LogOut size={18} className="text-neutral-400" />
-                              Sign Out
+                              Sign out
                             </button>
                           </div>
                         )}
@@ -375,9 +375,9 @@ export default function Layout() {
                   <Monitor size={24} />
                 </div>
                 <div className="flex-1 text-center sm:text-left">
-                  <h3 className="text-base font-bold text-brand-green-dark">New Device Authorization</h3>
+                  <h3 className="text-base font-bold text-brand-green-dark">Authorize new device?</h3>
                   <p className="text-brand-green-dark/70 text-xs sm:text-sm">
-                    "{(req as PendingDevice & { decryptedDeviceName?: string }).decryptedDeviceName || "Unknown Device"}" wants to access your polls.
+                    "{(req as PendingDevice & { decryptedDeviceName?: string }).decryptedDeviceName || "Unknown device"}" wants to access your polls.
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -444,7 +444,7 @@ export default function Layout() {
                 <div className="w-full relative aspect-[2.3] sm:aspect-[1.7] flex items-center justify-center bg-white/40 border-b border-neutral-100 p-2 sm:p-4 overflow-hidden">
                   <img
                     src={dataGardenImg}
-                    alt="Data Garden Illustration"
+                    alt=""
                     width={965}
                     height={633}
                     loading="lazy"
@@ -456,19 +456,19 @@ export default function Layout() {
               <div className="p-5 sm:p-10 flex flex-col items-center">
                 {keyMismatchError.startsWith("UNRECOGNIZED_DEVICE") ? (
                   <>
-                    <span className="sr-only">Unrecognized Device</span>
+                    <span className="sr-only">Unrecognized device</span>
                     <h2 id="mismatch-dialog-title" className="text-2xl sm:text-3xl font-black text-neutral-900 tracking-tight leading-tight">
                       Unlock your polls on this device
                     </h2>
                     {!isWaitingForAuth && (
                       <p className="text-neutral-500 text-xs sm:text-sm font-medium mt-2.5 leading-relaxed max-w-sm">
-                        This device isn't set up yet. Because your polls are fully private, even we can't unlock them — restore access from another device or your recovery phrase.
+                        This device isn't set up yet. Because your polls are private, even we can't unlock them. Restore access from another device or with your recovery phrase.
                       </p>
                     )}
                   </>
                 ) : (
                   <>
-                    <span className="sr-only">Identity Key Mismatch</span>
+                    <span className="sr-only">Identity key mismatch</span>
                     <div className="w-12 h-12 sm:w-16 sm:h-16 bg-red-50 text-brand-red rounded-2xl sm:rounded-3xl flex items-center justify-center mb-3 border border-red-100 shadow-sm shadow-red-50" aria-hidden="true">
                       <AlertTriangle size={28} />
                     </div>
@@ -486,10 +486,9 @@ export default function Layout() {
                     <div className="w-12 h-12 bg-brand-green/10 text-brand-green rounded-full flex items-center justify-center mb-3" data-testid="auth-pending-msg">
                       <Loader2 className="animate-spin" size={24} />
                     </div>
-                    <h3 className="text-base sm:text-lg font-bold text-neutral-800 mb-1">Waiting for Authorization</h3>
+                    <h3 className="text-base sm:text-lg font-bold text-neutral-800 mb-1">Waiting for approval</h3>
                     <p className="text-neutral-500 text-[11px] sm:text-xs mb-4 leading-relaxed max-w-xs text-center">
-                      Please open LetUsMeet on your other device and approve this request.<br/>
-                      Confirm the verification code matches:
+                      Open LetUsMeet on an authorized device, approve this request, and confirm this code matches:
                     </p>
                     
                     {verificationCode && (
@@ -501,7 +500,7 @@ export default function Layout() {
                       onClick={() => setIsWaitingForAuth(false)}
                       className="text-brand-green font-bold text-xs sm:text-sm hover:underline hover:text-brand-green-dark transition-colors"
                     >
-                      Cancel Request
+                      Cancel request
                     </button>
                   </div>
                 ) : (
@@ -520,14 +519,14 @@ export default function Layout() {
                       onClick={() => setShowPhraseInput(true)}
                       className="w-full bg-white text-brand-green border-2 border-brand-green py-2.5 sm:py-3 rounded-full font-bold hover:bg-[#edf4f0] hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer text-xs sm:text-sm"
                     >
-                      Use Recovery Phrase
+                      Use recovery phrase
                     </button>
 
                     <button 
                       onClick={signOutUser}
                       className="w-full bg-white text-neutral-600 border border-neutral-300 py-2.5 rounded-full font-bold hover:bg-neutral-50 hover:text-neutral-800 transition-all flex items-center justify-center gap-2 cursor-pointer text-xs sm:text-sm"
                     >
-                      Sign Out & Try Again
+                      Sign out and try again
                     </button>
                   </div>
                 )}
@@ -537,7 +536,7 @@ export default function Layout() {
                     onClick={async () => {
                       if (await askConfirm({
                         title: "Reset your account?",
-                        body: "This permanently deletes ALL your encrypted polls and resets your account. This cannot be undone.",
+                        body: "This permanently removes your access to all encrypted polls and resets your account. This can't be undone.",
                         confirmLabel: "Reset account",
                         variant: "danger",
                       })) {
@@ -547,10 +546,10 @@ export default function Layout() {
                     className="group flex flex-col items-center cursor-pointer"
                   >
                     <span className="text-xs sm:text-sm font-bold text-neutral-500 group-hover:text-brand-red transition-colors">
-                      Reset Account
+                      Reset account
                     </span>
                     <span className="text-[10px] sm:text-[11px] text-neutral-400 mt-0.5 font-medium group-hover:text-brand-red/85 transition-colors">
-                      (Warning: Permanent Data Loss)
+                      Permanent data loss
                     </span>
                   </button>
                 </div>
@@ -569,7 +568,7 @@ export default function Layout() {
               <div className="w-full relative aspect-[2.3] sm:aspect-[1.7] flex items-center justify-center bg-white/40 border-b border-neutral-100 p-2 sm:p-4 overflow-hidden">
                 <img
                   src={dataGardenImg}
-                  alt="Data Garden Illustration"
+                  alt=""
                   width={965}
                   height={633}
                   loading="lazy"
@@ -579,7 +578,7 @@ export default function Layout() {
 
               <div className="p-5 sm:p-10 flex flex-col items-center">
                 <h2 id="mismatch-dialog-title" className="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight leading-tight text-center">
-                  Enter Recovery Phrase
+                  Enter recovery phrase
                 </h2>
                 <p className="text-neutral-500 text-xs sm:text-sm font-medium mt-2 leading-relaxed text-center px-2">
                   Enter your 24-word recovery phrase to restore access to your encrypted polls.
@@ -588,7 +587,7 @@ export default function Layout() {
                 <textarea
                   value={mnemonicInput}
                   onChange={(e) => setMnemonicInput(e.target.value)}
-                  placeholder="word1 word2 word3..."
+                  placeholder="word1 word2 word3…"
                   aria-label="Recovery phrase"
                   className="w-full h-24 bg-neutral-50 border border-neutral-200 rounded-xl sm:rounded-2xl p-4 text-neutral-800 font-mono text-xs sm:text-sm focus:ring-2 focus:ring-brand-green/20 outline-none mt-4 mb-4"
                   disabled={isRecovering}
@@ -602,8 +601,8 @@ export default function Layout() {
                         .filter(w => !w.inDict)
                         .map((w, idx) => (
                           <li key={idx}>
-                            Word #{w.index + 1} <span className="underline font-bold text-neutral-800">"{w.word}"</span> is not recognized. 
-                            {w.suggestions.length > 0 && ` Did you mean: ${w.suggestions.slice(0, 3).join(', ')}?`}
+                            Word #{w.index + 1} (<span className="underline font-bold text-neutral-800">"{w.word}"</span>) isn't in the recovery word list.
+                            {w.suggestions.length > 0 && ` Did you mean ${w.suggestions.slice(0, 3).join(', ')}?`}
                           </li>
                         ))}
                     </ul>
@@ -623,7 +622,7 @@ export default function Layout() {
                     className="focus-ring flex-[2] bg-brand-green text-white py-3 rounded-full font-bold hover:bg-brand-green-dark shadow-lg shadow-brand-green/10 hover:shadow-xl hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer text-xs sm:text-sm"
                   >
                     {isRecovering && <Loader2 className="w-4 h-4 animate-spin" />}
-                    Recover Account
+                    Recover account
                   </button>
                 </div>
               </div>
@@ -646,7 +645,7 @@ export default function Layout() {
             className="flex items-center gap-2 hover:text-brand-green transition-all group"
           >
             <ExternalLink size={16} className="text-neutral-400 group-hover:text-brand-green transition-colors" />
-            <span>GitHub Repository</span>
+            <span>GitHub repository</span>
           </a>
         </div>
       </footer>

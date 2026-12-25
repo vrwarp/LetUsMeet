@@ -7,23 +7,23 @@ import type { Announcements } from "@dnd-kit/core";
  * generic instructions).
  */
 export const dragAnnouncements: Announcements = {
-  onDragStart({ active }) {
-    return `Picked up slot ${active.id}. Use the arrow keys to move, space or enter to drop, escape to cancel.`;
+  onDragStart() {
+    return "Picked up time slot. Use arrow keys to move, Space or Enter to drop, or Escape to cancel.";
   },
-  onDragOver({ active, over }) {
+  onDragOver({ over }) {
     if (over) {
-      return `Slot ${active.id} was moved over position of slot ${over.id}.`;
+      return "Time slot moved over a new position.";
     }
-    return `Slot ${active.id} is no longer over a drop position.`;
+    return "Time slot is no longer over a drop position.";
   },
-  onDragEnd({ active, over }) {
+  onDragEnd({ over }) {
     if (over) {
-      return `Slot ${active.id} was dropped onto position of slot ${over.id}. Order updated.`;
+      return "Time slot dropped. Order updated.";
     }
-    return `Slot ${active.id} was dropped.`;
+    return "Time slot dropped.";
   },
-  onDragCancel({ active }) {
-    return `Reordering cancelled. Slot ${active.id} returned to its original position.`;
+  onDragCancel() {
+    return "Reordering canceled. Time slot returned to its original position.";
   },
 };
 

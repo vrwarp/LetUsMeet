@@ -198,7 +198,7 @@ describe("AIRouter Retry and Fallback Logic", () => {
         userMessage: "user",
         jsonMode: true,
       })
-    ).rejects.toThrow("AI Generation failed. Primary: Primary dead. Fallback: Fallback dead");
+    ).rejects.toThrow("AI generation failed. Primary: Primary dead. Fallback: Fallback dead");
 
     expect(primaryMock.generate).toHaveBeenCalledTimes(1);
     expect(fallbackMock.generate).toHaveBeenCalledTimes(1);

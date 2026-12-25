@@ -64,7 +64,7 @@ describe('EditPollPage', () => {
     renderPage();
 
     // Editor renders (heading) and the title field is seeded from the synced state.
-    expect(await screen.findByText('Edit Your Poll')).toBeInTheDocument();
+    expect(await screen.findByText('Edit poll')).toBeInTheDocument();
     const titleInput = await screen.findByLabelText(/Poll Title/i);
     await waitFor(() => {
       expect(titleInput).toHaveValue('Team Sync Poll');
@@ -80,7 +80,7 @@ describe('EditPollPage', () => {
     expect(subscribeSpy).toHaveBeenCalledTimes(1);
   });
 
-  it('shows the Admin Access Required gate (after loading) when the signer is NOT the admin', async () => {
+  it('shows the Organizer access required gate (after loading) when the signer is NOT the admin', async () => {
     vi.mocked(pollService.subscribeToLedger).mockImplementation((_session, cb) => {
       cb(adminState, 'Synced');
       return () => {};
@@ -97,8 +97,8 @@ describe('EditPollPage', () => {
 
     renderPage();
 
-    expect(await screen.findByText('Admin Access Required')).toBeInTheDocument();
+    expect(await screen.findByText('Organizer access required')).toBeInTheDocument();
     // The editor form must NOT render for a non-admin.
-    expect(screen.queryByText('Edit Your Poll')).not.toBeInTheDocument();
+    expect(screen.queryByText('Edit poll')).not.toBeInTheDocument();
   });
 });

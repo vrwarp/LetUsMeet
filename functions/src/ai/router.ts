@@ -85,7 +85,7 @@ export function createAIRouter(config: AIRouterConfig) {
             `[AI Router] Fallback provider "${config.fallback.name}" also failed after all attempts:`,
             fallbackErr
           );
-          throw new Error(`AI Generation failed. Primary: ${primaryErr.message}. Fallback: ${fallbackErr.message}`, { cause: fallbackError });
+          throw new Error(`AI generation failed. Primary: ${primaryErr.message}. Fallback: ${fallbackErr.message}`, { cause: fallbackError });
         }
       }
     },

@@ -100,7 +100,7 @@ describe('VotePollPage', () => {
     expect(screen.getByTestId('loader')).toBeInTheDocument();
   });
 
-  it('shows Poll Finalized message', async () => {
+  it('shows Time confirmed message', async () => {
     vi.mocked(pollService.subscribeToLedger).mockImplementation((_session, cb) => {
       cb({ 
         pollId: 'mock-poll-id-123',
@@ -111,7 +111,7 @@ describe('VotePollPage', () => {
       return () => {};
     });
     renderPage();
-    expect(await screen.findByText(/Poll Finalized/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Time confirmed/i)).toBeInTheDocument();
   });
 
   it('renders all time slots', async () => {
@@ -155,13 +155,13 @@ describe('VotePollPage', () => {
     expect(await screen.findByTestId('error-message')).toHaveTextContent('Vote Failed');
   });
 
-  it('hides Retract Vote button when there is nothing to retract', async () => {
+  it('hides Retract response button when there is nothing to retract', async () => {
     renderPage();
     await screen.findByText('Mock ZK Meeting');
-    expect(screen.queryByRole('button', { name: /Retract Vote/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Retract response/i })).not.toBeInTheDocument();
   });
 
-  it('shows Retract Vote button when there is a vote to retract', async () => {
+  it('shows Retract response button when there is a vote to retract', async () => {
     const votes = new Map();
     votes.set('pub123:r1', {
       responseId: 'r1',
@@ -188,7 +188,7 @@ describe('VotePollPage', () => {
     renderPage();
     
     await screen.findByText('Mock ZK Meeting');
-    expect(await screen.findByRole('button', { name: /Retract Vote/i })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /Retract response/i })).toBeInTheDocument();
   });
 
   it('renders response switcher even when there is only one submitted response', async () => {

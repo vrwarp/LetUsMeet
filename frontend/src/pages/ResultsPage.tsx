@@ -140,7 +140,7 @@ export default function ResultsPage() {
     if (!b64Key) {
       // Async init: load/error state is set from this init path; cannot derive in render.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setError("This link is missing its key, so these results can't be unlocked. Ask the organizer to resend the full link.");
+      setError("This link is missing its decryption key, so these results can't be unlocked. Ask the organizer to resend the full link.");
       setIsLoading(false);
       return;
     }
@@ -177,7 +177,7 @@ export default function ResultsPage() {
         return unsubscribe;
       } catch {
         if (mounted) {
-          setError("We couldn't reach the server to open these results — retry.");
+          setError("We couldn't reach the server to open these results. Try again.");
           setIsLoading(false);
         }
       }
@@ -275,8 +275,8 @@ export default function ResultsPage() {
   const handleFinalize = useCallback(async (slotId: string) => {
     if (!session || !pollId) return;
     if (!(await askConfirm({
-      title: "Confirm this time and close voting for everyone?",
-      body: "Participants will no longer be able to respond. You can reopen voting later.",
+      title: "Confirm this time and close the poll?",
+      body: "Participants won't be able to respond after you confirm. You can reopen the poll later.",
       confirmLabel: "Confirm time",
       variant: "warning",
     }))) return;
@@ -284,7 +284,7 @@ export default function ResultsPage() {
     try {
       const action: PollAction = { type: "POLL_FINALIZED", payload: { finalizedSlotId: slotId } };
       await session.appendEvent(action);
-      toast({ variant: "success", message: "Time confirmed. Voting is now closed." });
+      toast({ variant: "success", message: "Time confirmed. The poll is now closed." });
     } catch {
       toast({ variant: "error", message: "We couldn't confirm that time. Try again." });
     } finally {
@@ -305,7 +305,7 @@ export default function ResultsPage() {
       .map(v => v.participantName);
 
     if (participantsWithEmail.length === 0) {
-      toast({ variant: "info", message: "None of your participants added an email, so there's no one to send to yet." });
+      toast({ variant: "info", message: "No participants included an email address yet." });
       return;
     }
 
@@ -313,15 +313,15 @@ export default function ResultsPage() {
       .map(p => `"${p.name}" <${p.email}>`)
       .join(", ");
 
-    const subject = `Meeting Update: ${meta.title}`;
+    const subject = `Update: ${meta.title}`;
 
     let bodyText = `Hi everyone,\n\n`;
 
     if (participantsWithoutEmail.length > 0) {
-      bodyText += `[Note: The following participants' emails were unavailable and not included in this thread: ${participantsWithoutEmail.join(", ")}]\n\n`;
+      bodyText += `[Note: The following participants did not include an email address and are not on this thread: ${participantsWithoutEmail.join(", ")}]\n\n`;
     }
 
-    bodyText += `I'm writing to share an update regarding our meeting "${meta.title}".\n\n`;
+    bodyText += `Here's an update on "${meta.title}".\n\n`;
 
     if (pollState?.isFinalized && pollState?.finalizedSlotId) {
       const slot = meta.timeSlots.find(s => s.id === pollState.finalizedSlotId);
@@ -330,7 +330,7 @@ export default function ResultsPage() {
           ? new Date((slot as ExactTimeSlot).startTime).toLocaleString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })
           : `${new Date((slot as FuzzyTimeSlot).date + "T00:00:00").toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} (${(slot as FuzzyTimeSlot).label})`;
 
-        bodyText += `CONFIRMED DATE:\n${dateStr}\n\n`;
+        bodyText += `CONFIRMED TIME:\n${dateStr}\n\n`;
       }
     }
 
@@ -338,7 +338,7 @@ export default function ResultsPage() {
       bodyText += `LOCATION:\n${meta.location}\n\n`;
     }
 
-    bodyText += `You can view the full results and the availability grid here: ${getShareableUrl()}\n\nBest regards,\n${user?.displayName || 'The Organizer'}`;
+    bodyText += `View the full results and availability grid here: ${getShareableUrl()}\n\nBest,\n${user?.displayName || 'The organizer'}`;
 
     const mailtoUrl = `mailto:?bcc=${encodeURIComponent(toString)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
 
@@ -368,13 +368,13 @@ export default function ResultsPage() {
   }
 
   if (error || !pollState || !pollState.metadata) {
-    const isMissingKey = error?.startsWith("This link is missing its key");
+    const isMissingKey = error?.startsWith("This link is missing");
     const canRetry = !!error && !isMissingKey;
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center">
         <Lock className="w-16 h-16 text-neutral-300 mx-auto mb-6" aria-hidden="true" />
-        <h1 className="text-2xl font-bold text-neutral-800 mb-4">Privacy Protected</h1>
-        <p className="text-neutral-600 text-lg mb-8">{error || "Access Denied."}</p>
+        <h1 className="text-2xl font-bold text-neutral-800 mb-4">Can't unlock these results</h1>
+        <p className="text-neutral-600 text-lg mb-8">{error || "These results are private. Open them using the full link the organizer shared with you."}</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           {canRetry && (
             <button
@@ -386,7 +386,7 @@ export default function ResultsPage() {
               Retry
             </button>
           )}
-          <Link to="/" className={canRetry ? buttonClasses("secondary", "lg") : buttonClasses("primary", "lg")}>Return to Home</Link>
+          <Link to="/" className={canRetry ? buttonClasses("secondary", "lg") : buttonClasses("primary", "lg")}>Back to home</Link>
         </div>
       </div>
     );
@@ -413,9 +413,9 @@ export default function ResultsPage() {
   const handleUnfinalize = async () => {
     if (!session || !pollId) return;
     if (!(await askConfirm({
-      title: "Reopen voting?",
-      body: "This unselects the confirmed time and lets participants respond again.",
-      confirmLabel: "Reopen voting",
+      title: "Reopen this poll?",
+      body: "This clears the confirmed time and lets participants respond again.",
+      confirmLabel: "Reopen poll",
       variant: "warning",
     }))) return;
 
@@ -423,9 +423,9 @@ export default function ResultsPage() {
     try {
       const action: PollAction = { type: "POLL_UNFINALIZED", payload: null };
       await session.appendEvent(action);
-      toast({ variant: "success", message: "Voting reopened." });
+      toast({ variant: "success", message: "Poll reopened." });
     } catch {
-      toast({ variant: "error", message: "We couldn't change the confirmed time. Try again." });
+      toast({ variant: "error", message: "We couldn't reopen the poll. Try again." });
     } finally {
       setUnfinalizing(false);
     }
@@ -474,7 +474,7 @@ export default function ResultsPage() {
         <div role="status" aria-live="polite" data-testid="connection-warning" className="mb-6 p-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl font-bold flex items-center justify-between gap-4 animate-in fade-in duration-300">
           <div className="flex items-center gap-2">
             <AlertTriangle className="text-amber-500 animate-pulse" size={20} aria-hidden="true" />
-            <span>Trouble connecting. We'll keep trying to reconnect...</span>
+            <span>Trouble connecting. We'll keep trying to reconnect…</span>
           </div>
           <button
             type="button"
@@ -484,12 +484,12 @@ export default function ResultsPage() {
             }}
             className="px-4 py-1.5 bg-amber-600 text-white text-xs font-black rounded-lg hover:bg-amber-700 transition-colors shadow-sm"
           >
-            Retry Now
+            Retry now
           </button>
         </div>
       )}
       <Link to={`/poll/${pollId}${window.location.search}${window.location.hash}`} className="inline-flex items-center gap-2 text-brand-green-dark font-bold mb-8">
-        <ArrowLeft size={16} aria-hidden="true" /> Back to Poll
+        <ArrowLeft size={16} aria-hidden="true" /> Back to poll
       </Link>
 
       <div className={`${pollState.isFinalized ? 'bg-[#0a1108]' : 'bg-brand-gradient'} rounded-[3rem] shadow-2xl relative overflow-hidden transition-colors duration-700 mb-12`}>
@@ -532,7 +532,7 @@ export default function ResultsPage() {
                           onClick={() => setIsDescriptionExpanded(!isDescriptionExpanded)}
                           className="group/btn flex items-center gap-2 px-6 py-2.5 bg-white/5 hover:bg-white/10 backdrop-blur-md rounded-full border border-white/10 text-[10px] font-black uppercase tracking-[0.2em] text-white/80 transition-all active:scale-95 shadow-lg"
                         >
-                          {isDescriptionExpanded ? "Show Less" : "Show More"}
+                          {isDescriptionExpanded ? "Show less" : "Show more"}
                           <ChevronDown className={`w-3 h-3 transition-transform duration-300 ${isDescriptionExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
                         </button>
                       </div>
@@ -565,7 +565,7 @@ export default function ResultsPage() {
                   </div>
                   <div>
                     <p className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-600 mb-1">
-                      {pollState.isFinalized ? "CONFIRMED TIME" : "LEADING TIME"}
+                      {pollState.isFinalized ? "Confirmed time" : "Leading time"}
                     </p>
                     {(() => {
                       const slot = metadata.timeSlots.find(
@@ -575,7 +575,7 @@ export default function ResultsPage() {
                       if (!formatted) {
                         return (
                           <p className="text-sm md:text-base font-medium text-neutral-600 leading-snug max-w-[260px]">
-                            The confirmed time is no longer available — reopen voting or pick a new time.
+                            The confirmed time is no longer available. Reopen the poll or pick a new time.
                           </p>
                         );
                       }
@@ -612,9 +612,12 @@ export default function ResultsPage() {
             <div className={`order-2 flex-1 min-w-0 ${isAdmin ? 'col-span-2 md:order-2' : 'col-span-1 md:order-2'}`}>
               <ActionCard 
                 icon={pollState.isFinalized ? <CheckCircle2 className="w-5 h-5" /> : <Users className="w-5 h-5" />}
-                label={pollState.isFinalized ? "Confirmed Attendance" : "Responses"}
+                label={pollState.isFinalized ? "Confirmed attendance" : "Responses"}
                 value={pollState.isFinalized 
-                  ? `${voteArray.filter(v => v.selections[pollState.finalizedSlotId!] === "YES").length} People attending`
+                  ? (() => {
+                      const count = voteArray.filter(v => v.selections[pollState.finalizedSlotId!] === "YES").length;
+                      return `${count} ${count === 1 ? 'person' : 'people'} attending`;
+                    })()
                   : `${voteArray.length} ${voteArray.length === 1 ? 'response' : 'responses'}`}
                 theme="dark"
               />
@@ -628,16 +631,16 @@ export default function ResultsPage() {
                     onClick={handleUnfinalize}
                     disabled={!isReady || unfinalizing}
                     aria-busy={unfinalizing}
-                    aria-label="Unselect confirmed date"
+                    aria-label="Reopen poll"
                     className="w-full md:w-[84px] h-[72px] md:h-[84px] flex items-center justify-center gap-2 px-4 rounded-[1.5rem] md:rounded-[2rem] border border-brand-red/30 bg-brand-red/10 hover:bg-brand-red/20 text-brand-red transition-all active:scale-95 group shadow-xl disabled:opacity-50"
-                    title="Unselect Date"
+                    title="Reopen poll"
                   >
                     {unfinalizing ? (
                       <Loader2 size={24} className="animate-spin" aria-hidden="true" />
                     ) : (
                       <>
                         <RotateCcw size={24} className="group-hover:rotate-[-45deg] transition-transform duration-500 flex-shrink-0" aria-hidden="true" />
-                        <span className="text-sm font-bold md:hidden">Change Date</span>
+                        <span className="text-sm font-bold md:hidden">Reopen poll</span>
                       </>
                     )}
                   </button>
@@ -646,10 +649,10 @@ export default function ResultsPage() {
                     to={`/poll/${pollId}/edit${window.location.search}${window.location.hash}`}
                     aria-label="Edit poll"
                     className={`w-full md:w-[84px] h-[72px] md:h-[84px] flex items-center justify-center gap-2 px-4 rounded-[1.5rem] md:rounded-[2rem] border border-brand-red/30 bg-brand-red/10 hover:bg-brand-red/20 text-brand-red transition-all active:scale-95 group shadow-xl ${!isReady ? 'pointer-events-none opacity-50' : ''}`}
-                    title="Edit Poll"
+                    title="Edit poll"
                   >
                     <Edit3 size={24} className="group-hover:scale-110 transition-transform duration-500 flex-shrink-0" aria-hidden="true" />
-                    <span className="text-sm font-bold md:hidden">Edit Poll</span>
+                    <span className="text-sm font-bold md:hidden">Edit poll</span>
                   </Link>
                 )}
               </div>
@@ -659,7 +662,8 @@ export default function ResultsPage() {
             <div className={`col-span-1 ${isAdmin ? 'order-4 md:order-3' : 'order-3 md:order-3'}`}>
               <CompactActionCard 
                 icon={<Share2 className="w-6 h-6" />}
-                label={isAdmin ? "Share Poll" : undefined}
+                label={isAdmin ? "Share poll" : undefined}
+                ariaLabel="Share poll"
                 onAction={handleShare}
                 isSuccess={false}
                 theme="dark"
@@ -673,7 +677,7 @@ export default function ResultsPage() {
       <div className="bg-white rounded-[2rem] p-8 border border-neutral-100 shadow-xl">
         <div className="flex items-center justify-between mb-8">
            <h2 className="text-2xl font-bold text-neutral-800 flex items-center gap-3">
-             <Info className="text-brand-green" aria-hidden="true" /> Availability Grid
+             <Info className="text-brand-green" aria-hidden="true" /> Availability grid
            </h2>
            <button
              onClick={() => setIsMaximized(true)}
@@ -690,7 +694,7 @@ export default function ResultsPage() {
             testId="results-empty-state"
             className="text-center py-20 px-6 bg-neutral-50 rounded-3xl border border-dashed border-neutral-200"
             icon={<Users className="w-12 h-12 text-neutral-300 mx-auto mb-4" aria-hidden="true" />}
-            body="No responses yet. Share the poll link and answers will appear here in real time."
+            body="No responses yet. Share the poll link and responses will appear here in real time."
             bodyClassName="text-neutral-600 font-medium"
           />
         ) : (
@@ -709,12 +713,12 @@ export default function ResultsPage() {
         className="flex-1 min-h-0 flex flex-col"
       >
         <div className="flex justify-between items-center text-white mb-4 md:mb-8">
-          <h2 id="maximize-dialog-title" className="text-xl md:text-2xl font-bold truncate pr-4">{metadata.title} - Grid</h2>
+          <h2 id="maximize-dialog-title" className="text-xl md:text-2xl font-bold truncate pr-4">{metadata.title} — Availability grid</h2>
           <button
             onClick={() => setIsMaximized(false)}
             disabled={!isReady}
             className="p-2 hover:bg-white/10 rounded-full flex-shrink-0 disabled:opacity-50"
-            aria-label="Close maximization"
+            aria-label="Close expanded grid"
           >
             <X size={32} aria-hidden="true" />
           </button>
@@ -754,7 +758,7 @@ export default function ResultsPage() {
 
         <div className="flex flex-col gap-6">
               <div>
-                <h3 id="share-dialog-title" className="text-2xl font-black text-neutral-800 tracking-tight mb-2">Share this Poll</h3>
+                <h3 id="share-dialog-title" className="text-2xl font-black text-neutral-800 tracking-tight mb-2">Share this poll</h3>
                 <p className="text-neutral-600 text-sm font-medium">Which link would you like to copy?</p>
               </div>
 
@@ -787,15 +791,15 @@ export default function ResultsPage() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-neutral-800 text-base">Poll Link (For Voting)</span>
+                      <span className="font-bold text-neutral-800 text-base">Poll link (for responding)</span>
                       {copiedLinkType === 'poll' && (
                         <span className="text-xs font-bold text-brand-green uppercase tracking-wider flex items-center gap-1">
-                          <CheckCircle2 size={14} /> Copied
+                          <CheckCircle2 size={14} /> Copied!
                         </span>
                       )}
                     </div>
                     <p className="text-neutral-500 text-xs mt-1 leading-relaxed">
-                      Allow others to view details and submit their availability.
+                      Let others view the poll and share their availability.
                     </p>
                   </div>
                 </button>
@@ -828,15 +832,15 @@ export default function ResultsPage() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-neutral-800 text-base">Results Link (For Viewing)</span>
+                      <span className="font-bold text-neutral-800 text-base">Results link (view only)</span>
                       {copiedLinkType === 'results' && (
                         <span className="text-xs font-bold text-brand-green uppercase tracking-wider flex items-center gap-1">
-                          <CheckCircle2 size={14} /> Copied
+                          <CheckCircle2 size={14} /> Copied!
                         </span>
                       )}
                     </div>
                     <p className="text-neutral-500 text-xs mt-1 leading-relaxed">
-                      Allow others to view the response grid, totals, and final date.
+                      Let others view the availability grid, totals, and confirmed time.
                     </p>
                   </div>
                 </button>
