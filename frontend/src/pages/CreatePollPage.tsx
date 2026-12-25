@@ -195,7 +195,7 @@ function SortableSlotItem({
                 type="text"
                 aria-label="Slot label"
                 data-testid={`slot-label-${index}`}
-                placeholder="Label (e.g. Morning)"
+                placeholder="Label (e.g., Morning)"
                 className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-neutral-200 text-sm font-bold outline-none bg-white shadow-sm focus:ring-2 focus:ring-indigo-500/20"
                 value={slot.label || ""}
                 onChange={(e) => updateSlot(index, "label", e.target.value)}
@@ -457,7 +457,7 @@ export default function CreatePollPage() {
             })));
             setAiReasoning(data.reasoning);
           } else {
-            setAiError("Hmm, we couldn't pull any times from that. Try adding specific days and times.");
+            setAiError("We couldn't find any times in that text. Try including specific days and times.");
           }
         } else {
           const extractFuzzySlots = httpsCallable(functions, "extractFuzzySlots");
@@ -470,7 +470,7 @@ export default function CreatePollPage() {
             })));
             setAiReasoning(data.reasoning);
           } else {
-            setAiError("Hmm, we couldn't pull any time blocks from that. Try naming days plus mornings/afternoons/evenings.");
+            setAiError("We couldn't find any flexible windows in that text. Try naming days with times of day like mornings, afternoons, or evenings.");
           }
         }
         break;
@@ -483,7 +483,7 @@ export default function CreatePollPage() {
           await new Promise(resolve => setTimeout(resolve, 1000 * attempts));
           continue;
         }
-        setAiError((error instanceof Error ? error.message : "") || "Failed to generate time slots. Please check your input and try again.");
+        setAiError((error instanceof Error ? error.message : "") || "We couldn't generate time slots. Check your description and try again.");
         break;
       }
     }
@@ -537,7 +537,7 @@ export default function CreatePollPage() {
       };
 
       const { pollId, key, adminToken } = await createBlindPoll(metadata);
-      toast({ variant: "success", message: "Poll created — share the link to collect responses." });
+      toast({ variant: "success", message: "Poll created. Share the link to collect responses." });
       // Keep the ownership token in the fragment (not the query string) so it is
       // never sent to the server or leaked via logs/Referer. The key rides here too.
       navigate(`/poll/${pollId}#key=${key}&adminToken=${adminToken}`);
@@ -552,9 +552,10 @@ export default function CreatePollPage() {
 
 
   const cancelDestination = user && !user.isAnonymous ? "/dashboard" : "/";
+  const missingName = !organizerName.trim();
   const missingTitle = !title.trim();
   const missingSlots = slots.length === 0;
-  const showSubmitHint = (missingTitle || missingSlots) && !isSubmitting;
+  const showSubmitHint = (missingName || missingTitle || missingSlots) && !isSubmitting;
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-4 sm:py-8">
@@ -575,7 +576,7 @@ export default function CreatePollPage() {
           <div className="flex flex-col gap-2">
             <label htmlFor="organizer-name" className="text-sm font-bold text-neutral-700 flex items-center gap-2">
               <User size={16} className="text-indigo-500" aria-hidden="true" />
-              Your Name
+              Your name
             </label>
             <input
               id="organizer-name"
@@ -596,14 +597,14 @@ export default function CreatePollPage() {
           <div className="flex flex-col gap-2">
             <label htmlFor="poll-title" className="text-sm font-bold text-neutral-700 flex items-center gap-2">
               <Type size={16} className="text-indigo-500" aria-hidden="true" />
-              Poll Title
+              Poll title
             </label>
             <input
               id="poll-title"
               required
               type="text"
               data-testid="poll-title-input"
-              placeholder="e.g., Team Sync, Dinner with friends"
+              placeholder="e.g., Team sync, Dinner with friends"
               className="w-full text-lg"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -614,7 +615,7 @@ export default function CreatePollPage() {
           <div className="flex flex-col gap-2">
             <label htmlFor="poll-description" className="text-sm font-bold text-neutral-700 flex items-center gap-2">
               <Type size={16} className="text-indigo-500" aria-hidden="true" />
-              Description (Optional)
+              Description (optional)
             </label>
             <textarea
               id="poll-description"
@@ -629,7 +630,7 @@ export default function CreatePollPage() {
           <div className="flex flex-col gap-2">
             <label htmlFor="poll-location" className="text-sm font-bold text-neutral-700 flex items-center gap-2">
               <MapPin size={16} className="text-indigo-500" aria-hidden="true" />
-              Location (Optional)
+              Location (optional)
             </label>
             <input
               id="poll-location"
@@ -648,7 +649,7 @@ export default function CreatePollPage() {
         <div className="bg-white p-4 sm:p-8 rounded-2xl border border-neutral-200 shadow-sm flex flex-col gap-6">
           <span id="scheduling-mode-label" className="text-sm font-bold text-neutral-700 flex items-center gap-2">
             <Type size={16} className="text-brand-green" aria-hidden="true" />
-            Scheduling Mode
+            Scheduling mode
           </span>
           <div role="radiogroup" aria-labelledby="scheduling-mode-label" aria-label="Scheduling mode" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <button
@@ -677,7 +678,7 @@ export default function CreatePollPage() {
               )}
               <div className="relative z-10 flex flex-col gap-1">
                 <span className={`font-bold text-lg ${schedulingMode === "EXACT" ? "text-brand-green-dark" : "text-neutral-700"}`}>Exact Times</span>
-                <span className="text-sm text-neutral-500 leading-snug">Schedule by the minute.</span>
+                <span className="text-sm text-neutral-500 leading-snug">Specific start and end times.</span>
               </div>
             </button>
             <button
@@ -706,7 +707,7 @@ export default function CreatePollPage() {
               )}
               <div className="relative z-10 flex flex-col gap-1">
                 <span className={`font-bold text-lg ${schedulingMode === "FUZZY" ? "text-brand-green-dark" : "text-neutral-700"}`}>Flexible Windows</span>
-                <span className="text-sm text-neutral-500 leading-snug">Schedule by the block.</span>
+                <span className="text-sm text-neutral-500 leading-snug">Broad windows like Morning or Evening.</span>
               </div>
             </button>
           </div>
@@ -717,7 +718,7 @@ export default function CreatePollPage() {
           <div className="flex items-center justify-between mb-6">
             <label className="text-sm font-bold text-neutral-700 flex items-center gap-2">
               <CalendarIcon size={16} className="text-brand-green" aria-hidden="true" />
-              Propose Time Slots
+              Propose time slots
             </label>
           </div>
 
@@ -734,7 +735,7 @@ export default function CreatePollPage() {
               <div className="flex flex-col gap-2">
                 <p className="text-[11px] text-indigo-700 leading-tight">
                   Describe your availability in plain text (e.g., {schedulingMode === "EXACT" 
-                    ? '"Next Tuesday and Thursday from 2pm to 4pm"' 
+                    ? '"Next Tuesday and Thursday from 2 PM to 4 PM"' 
                     : '"Next weekend evenings and Monday morning"'}
                   ).
                 </p>
@@ -742,7 +743,7 @@ export default function CreatePollPage() {
                 <div className="flex flex-col sm:flex-row gap-2 sm:items-end">
                   <textarea
                     id="ai-query"
-                    placeholder="Type your availability here..."
+                    placeholder="Type your availability here…"
                     maxLength={2000}
                     className="flex-1 px-3 py-[8px] text-sm leading-5 rounded-lg border border-indigo-200 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20 transition-all bg-white resize-none h-[68px] min-h-[38px] [field-sizing:content] [@supports(field-sizing:content)]:h-auto"
                     value={aiQuery}
@@ -771,10 +772,12 @@ export default function CreatePollPage() {
                       {aiReasoning}
                       {!pendingGeneratedSlots && (
                         <button 
+                          type="button"
+                          aria-label="Dismiss AI explanation"
                           onClick={() => setAiReasoning(null)}
                           className="absolute top-1.5 right-1.5 text-indigo-400 hover:text-indigo-600 transition-colors"
                         >
-                          <X size={12} />
+                          <X size={12} aria-hidden="true" />
                         </button>
                       )}
                     </div>
@@ -783,15 +786,17 @@ export default function CreatePollPage() {
                   {pendingGeneratedSlots && (
                     <div className="mt-2 p-3 bg-white border border-indigo-200 rounded-xl shadow-sm animate-in fade-in slide-in-from-top-2">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-bold text-indigo-900">Proposed slots ({pendingGeneratedSlots.length}):</span>
+                        <span className="text-sm font-bold text-indigo-900">Proposed time slots ({pendingGeneratedSlots.length})</span>
                         <button 
+                          type="button"
+                          aria-label="Dismiss proposed slots"
                           onClick={() => {
                             setPendingGeneratedSlots(null);
                             setAiReasoning(null);
                           }}
                           className="text-neutral-400 hover:text-neutral-600 transition-colors"
                         >
-                          <X size={14} />
+                          <X size={14} aria-hidden="true" />
                         </button>
                       </div>
                       
@@ -803,7 +808,7 @@ export default function CreatePollPage() {
                             </span>
 
                             {schedulingMode === "EXACT" ? (
-                              <span>{slot.startTime} - {slot.endTime}</span>
+                              <span>{slot.startTime} – {slot.endTime}</span>
                             ) : (
                               <span className="flex items-center gap-2">
                                 <span className="bg-white px-2 py-1 rounded border border-indigo-100 uppercase tracking-wide text-[10px] font-bold text-neutral-600">
@@ -822,14 +827,14 @@ export default function CreatePollPage() {
                           onClick={() => handleApplyPendingSlots('REPLACE')}
                           className="flex-1 py-2.5 bg-indigo-600 text-white text-xs font-bold rounded-lg hover:bg-indigo-700 transition-colors shadow-sm active:scale-[0.98]"
                         >
-                          Replace Existing
+                          Replace existing
                         </button>
                         <button
                           type="button"
                           onClick={() => handleApplyPendingSlots('APPEND')}
                           className="flex-1 py-2.5 bg-white text-indigo-600 border border-indigo-600 text-xs font-bold rounded-lg hover:bg-indigo-50 transition-colors active:scale-[0.98]"
                         >
-                          Append to Current
+                          Add to existing
                         </button>
                       </div>
                     </div>
@@ -903,18 +908,18 @@ export default function CreatePollPage() {
             {isSubmitting ? (
               <>
                 <Loader2 className="animate-spin" size={24} aria-hidden="true" />
-                Creating...
+                Creating…
               </>
             ) : (
               <>
-                Create poll & get link
+                Create poll and get link
                 <ArrowRight size={24} aria-hidden="true" />
               </>
             )}
           </Button>
           {showSubmitHint && (
             <p data-testid="submit-hint" className="text-center text-sm text-neutral-500 font-medium">
-              Add a title and at least one time to continue.
+              Add your name, a title, and at least one time to continue.
             </p>
           )}
         </div>

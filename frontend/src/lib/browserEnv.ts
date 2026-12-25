@@ -42,7 +42,7 @@ export function friendlySignInError(error: unknown): string | null {
   }
 
   if (code === "auth/popup-blocked") {
-    const base = "Your browser blocked the sign-in window. Tap sign in again to allow it.";
+    const base = 'Your browser blocked the sign-in window. Select "Sign in" again to allow it.';
     return isEmbeddedBrowser() ? `${base} ${OPEN_IN_BROWSER_HINT}` : base;
   }
 

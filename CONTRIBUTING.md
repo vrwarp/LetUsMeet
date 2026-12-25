@@ -100,7 +100,7 @@ the emulator suite for you.
   (colors, fonts, animations) in the `@theme { ... }` block in
   `frontend/src/index.css` rather than hard-coding values. Route buttons through
   the shared `Button` component / `buttonStyles.ts`.
-- **Accessibility** is a first-class requirement: use `useFocusTrap` for modal
+- **Accessibility:** use `useFocusTrap` for modal
   focus, the toast/confirm providers for transient UI, semantic roles and
   `aria-*` attributes, and keep new interactive UI keyboard-navigable.
 - **Terminology** (keep consistent): poll, response, organizer, confirm,
@@ -117,6 +117,6 @@ written to Firestore.
 
 - Work on a feature branch; do not commit directly to the default branch.
 - Write clear, imperative commit messages describing *what* and *why*
-  (e.g. `Fix focus trap restore on modal unmount`).
+  (e.g., `Fix focus trap restore on modal unmount`).
 - Keep build + unit tests green and lint errors non-increasing before opening a
   pull request.

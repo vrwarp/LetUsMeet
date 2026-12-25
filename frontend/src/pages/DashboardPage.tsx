@@ -44,7 +44,7 @@ interface DecryptedDashboardEntry {
 }
 
 export default function DashboardPage() {
-  useDocumentTitle('Dashboard · LetUsMeet');
+  useDocumentTitle("Dashboard — LetUsMeet");
   const { user, loading, pendingRequests } = useAuth();
   const { toast } = useToast();
   const askConfirm = useConfirm();
@@ -61,8 +61,8 @@ export default function DashboardPage() {
     const entry = activeEntries.find(e => e.pollId === pollId);
     const isOrganizer = entry?.isOrganizer;
     const warningMsg = isOrganizer
-      ? "This hides the poll from your main dashboard. Because you're the Organizer, you won't be able to manage, edit, or close it unless you restore it from the Archive section first."
-      : "This hides the poll from your main dashboard. You can restore it and adjust your responses anytime from the Archive section at the bottom.";
+      ? "This hides the poll from your dashboard. As the organizer, you'll need to restore it from Archived polls before you can edit it or confirm a time."
+      : "This hides the poll from your dashboard. You can restore it anytime from Archived polls.";
 
     if (!(await askConfirm({
       title: `Archive poll "${title}"?`,
@@ -77,7 +77,7 @@ export default function DashboardPage() {
       toast({ variant: "success", message: "Poll archived." });
     } catch (e) {
       console.error("Failed to archive poll:", e);
-      toast({ variant: "error", message: "Failed to archive poll." });
+      toast({ variant: "error", message: "We couldn't archive this poll. Try again." });
     } finally {
       setActionInProgress(null);
     }
@@ -90,7 +90,7 @@ export default function DashboardPage() {
       toast({ variant: "success", message: "Poll restored." });
     } catch (e) {
       console.error("Failed to restore poll:", e);
-      toast({ variant: "error", message: "Failed to restore poll." });
+      toast({ variant: "error", message: "We couldn't restore this poll. Try again." });
     } finally {
       setActionInProgress(null);
     }
@@ -123,7 +123,7 @@ export default function DashboardPage() {
       await approveDeviceAuthorization(req);
     } catch (e) {
       console.error("Failed to approve device:", e);
-      toast({ variant: "error", message: "Failed to authorize device." });
+      toast({ variant: "error", message: "We couldn't authorize that device. Try again." });
     } finally {
       setApprovingId(null);
     }
@@ -320,7 +320,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
       setRecoveryStatus(status);
     } catch (e) {
       console.error("Failed to enable recovery:", e);
-      toast({ variant: "error", message: "Failed to enable recovery. Make sure your browser supports passkeys and you have one set up." });
+      toast({ variant: "error", message: "We couldn't set up passkey recovery. Make sure your browser supports passkeys and try again." });
     } finally {
       setEnablingRecovery(false);
     }
@@ -336,7 +336,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
       setRecoveryStatus(status);
     } catch (e) {
       console.error("Failed to setup phrase recovery:", e);
-      toast({ variant: "error", message: "Failed to setup phrase recovery." });
+      toast({ variant: "error", message: "We couldn't set up your recovery phrase. Try again." });
     } finally {
       setEnablingRecovery(false);
     }
@@ -356,7 +356,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
     } catch (e) {
       const err = e instanceof Error ? e : undefined;
       console.error("Failed to revoke device:", err?.message || String(e), err?.stack);
-      toast({ variant: "error", message: "Failed to revoke device." });
+      toast({ variant: "error", message: "We couldn't revoke that device. Try again." });
     }
   };
 
@@ -389,7 +389,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
     return (
       <PageLoader
         statusOnWrapper
-        message="Loading your polls..."
+        message="Loading your polls…"
         messageClassName="text-neutral-500"
       />
     );
@@ -402,7 +402,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
           <Lock className="w-12 h-12 text-neutral-300 mx-auto mb-6" aria-hidden="true" />
           <h1 className="text-2xl font-bold text-neutral-800 mb-4">Sign in to see your polls</h1>
           <p className="text-neutral-600 mb-8">Sign in with Google to sync your polls across all your devices.</p>
-          <Link to="/" className={buttonClasses("primary", "lg")}>Back to Home</Link>
+          <Link to="/" className={buttonClasses("primary", "lg")}>Back to home</Link>
         </div>
       </div>
     );
@@ -422,8 +422,8 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
       {/* 1. Polls Section (at the very top) */}
       <div className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-6 px-3 sm:px-4">
         <div>
-          <h1 data-testid="dashboard-title" className="text-4xl font-black text-neutral-900 tracking-tight">Your Polls</h1>
-          <p className="text-neutral-500 font-medium">View and manage your polls</p>
+          <h1 data-testid="dashboard-title" className="text-4xl font-black text-neutral-900 tracking-tight">Your polls</h1>
+          <p className="text-neutral-500 font-medium">View and manage your polls.</p>
         </div>
       </div>
 
@@ -435,10 +435,10 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
             </div>
           }
           title="No polls yet"
-          body="Polls you create or vote in will show up here automatically."
+          body="Polls you create or respond to will show up here automatically."
           action={
             <Link to="/create" className={buttonClasses("primary", "lg")}>
-              Create New Poll
+              Create a poll
             </Link>
           }
         />
@@ -461,7 +461,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
               }`}
             >
               <User size={18} aria-hidden="true" />
-              <span>Organized by Me</span>
+              <span>Organized by me</span>
               <span className={`ml-1 text-xs px-2 py-0.5 rounded-full font-bold transition-colors ${
                 activeTab === "organizer" ? "bg-brand-green/10 text-brand-green" : "bg-neutral-100 text-neutral-500"
               }`}>
@@ -482,7 +482,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
               }`}
             >
               <Users size={18} aria-hidden="true" />
-              <span>Joined & Voted</span>
+              <span>Joined</span>
               <span className={`ml-1 text-xs px-2 py-0.5 rounded-full font-bold transition-colors ${
                 activeTab === "participant" ? "bg-brand-green/10 text-brand-green" : "bg-neutral-100 text-neutral-500"
               }`}>
@@ -505,12 +505,12 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                   <Calendar size={32} aria-hidden="true" />
                 </div>
               }
-              title="No Organized Polls"
+              title="No organized polls"
               titleClassName="text-xl font-bold text-neutral-800 mb-2 font-black"
               body="You haven't created any polls yet. Make your first one below."
               action={
                 <Link to="/create" className="btn-primary-green inline-block">
-                  Create New Poll
+                  Create a poll
                 </Link>
               }
             />
@@ -522,9 +522,9 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                   <Users size={32} aria-hidden="true" />
                 </div>
               }
-              title="No Joined Polls"
+              title="No joined polls"
               titleClassName="text-xl font-bold text-neutral-800 mb-2 font-black"
-              body="Polls you view, vote in, or participate in will automatically be stored securely and displayed here."
+              body="Polls you open or respond to will show up here automatically."
             />
           ) : (
             <ul className="grid gap-6 list-none p-0 m-0">
@@ -567,7 +567,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                           onClick={() => handleArchive(entry.pollId, entry.metadata.title)}
                           disabled={actionInProgress === entry.pollId}
                           className="p-2.5 sm:p-3 text-neutral-400 hover:text-red-500 rounded-xl sm:rounded-2xl border border-neutral-100 hover:border-red-100 hover:bg-red-50 transition-colors disabled:opacity-50"
-                          title="Archive Poll"
+                          title="Archive poll"
                           aria-label={`Archive poll ${entry.metadata.title}`}
                         >
                           <Archive size={18} aria-hidden="true" />
@@ -614,8 +614,8 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
             <div className="flex items-center gap-3">
               <Archive className="text-neutral-400 group-hover/btn:text-brand-green transition-colors" size={24} aria-hidden="true" />
               <div>
-                <h3 className="text-xl font-black text-neutral-800 group-hover/btn:text-brand-green transition-colors">Archived Polls</h3>
-                <p className="text-sm font-medium text-neutral-600">These polls are hidden from your active lists. You can restore them to your active dashboard at any time.</p>
+                <h3 className="text-xl font-black text-neutral-800 group-hover/btn:text-brand-green transition-colors">Archived polls</h3>
+                <p className="text-sm font-medium text-neutral-600">These polls are hidden from your active lists. You can restore them to your dashboard anytime.</p>
               </div>
             </div>
             <div className={`p-2 bg-white rounded-xl border border-neutral-100 text-neutral-400 group-hover/btn:text-brand-green group-hover/btn:border-brand-green/20 transition-all duration-200 ${isArchivedExpanded ? 'rotate-180 text-brand-green' : ''}`}>
@@ -641,7 +641,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                       )}
                     </div>
                     <p className="text-xs font-bold text-neutral-600">
-                      Location: {entry.metadata.location || "None"} • Mode: {entry.metadata.schedulingMode === "EXACT" ? "Exact Times" : "Flexible"}
+                      Location: {entry.metadata.location || "None"} • Mode: {entry.metadata.schedulingMode === "EXACT" ? "Exact Times" : "Flexible Windows"}
                     </p>
                   </div>
                   <div className="flex items-center gap-2 self-stretch sm:self-auto justify-end">
@@ -649,8 +649,8 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                       onClick={() => handleUnarchive(entry.pollId)}
                       disabled={actionInProgress === entry.pollId}
                       className="p-2 text-neutral-400 hover:text-brand-green rounded-xl border border-neutral-100 hover:border-brand-green/20 hover:bg-brand-green/5 transition-colors disabled:opacity-50"
-                      title="Restore to Active Dashboard"
-                      aria-label={`Restore poll ${entry.metadata.title} to active dashboard`}
+                      title="Restore to dashboard"
+                      aria-label={`Restore poll ${entry.metadata.title} to dashboard`}
                     >
                       <ArchiveRestore size={16} aria-hidden="true" />
                     </button>
@@ -681,7 +681,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
       <div className="mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 px-3 sm:px-4">
           <div>
-            <h2 className="text-3xl font-black text-neutral-900 tracking-tight">Security & Devices</h2>
+            <h2 className="text-3xl font-black text-neutral-900 tracking-tight">Security & devices</h2>
             <p className="text-neutral-500 font-medium">Manage your passkey, recovery phrase, and the devices that can open your polls.</p>
           </div>
           {showRotationSuccess && (
@@ -701,9 +701,9 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                     <Monitor size={20} aria-hidden="true" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-amber-900 text-sm">Authorize New Device?</h4>
+                    <h4 className="font-bold text-amber-900 text-sm">Authorize new device?</h4>
                     <p className="text-amber-800 text-xs mt-0.5 font-semibold">
-                      "{(req as PendingDevice & { decryptedDeviceName?: string }).decryptedDeviceName || "Unknown Device"}" wants access. Confirm code: <span className="font-mono font-bold bg-amber-100 px-2 py-0.5 rounded ml-1"><PendingCodeDisplay publicKey={req.publicKey} /></span>
+                      "{(req as PendingDevice & { decryptedDeviceName?: string }).decryptedDeviceName || "Unknown device"}" wants access. Confirm this code matches: <span className="font-mono font-bold bg-amber-100 px-2 py-0.5 rounded ml-1"><PendingCodeDisplay publicKey={req.publicKey} /></span>
                     </p>
                   </div>
                 </div>
@@ -828,9 +828,9 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                     <ShieldCheck size={16} aria-hidden="true" />
                   </div>
                   <div className="flex-1 min-w-0 text-left">
-                    <h4 className="font-bold text-neutral-800 text-xs truncate">Biometric Passkey</h4>
+                    <h4 className="font-bold text-neutral-800 text-xs truncate">Biometric passkey</h4>
                     <p className={`text-[10px] font-semibold ${recoveryStatus.isSealed ? 'text-brand-green-dark' : 'text-red-600'}`}>
-                      {recoveryStatus.isSealed ? 'Linked & Synced' : 'Set up your passkey'}
+                      {recoveryStatus.isSealed ? 'Linked and synced' : 'Set up your passkey'}
                     </p>
                   </div>
                 </div>
@@ -842,7 +842,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                       disabled={!isReady || enablingRecovery}
                       className="w-full mt-2.5 py-1.5 bg-red-600 hover:bg-red-700 text-white text-[10px] font-black rounded-lg transition-colors shadow-sm shadow-red-200 animate-pulse"
                     >
-                      {enablingRecovery ? <Loader2 className="w-3 h-3 animate-spin mx-auto" aria-hidden="true" /> : 'Enable Passkey'}
+                      {enablingRecovery ? <Loader2 className="w-3 h-3 animate-spin mx-auto" aria-hidden="true" /> : 'Enable passkey'}
                     </button>
                   )}
                 </div>
@@ -886,9 +886,9 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                     <Clipboard size={16} aria-hidden="true" />
                   </div>
                   <div className="flex-1 min-w-0 text-left">
-                    <h4 className="font-bold text-neutral-800 text-xs truncate">Recovery Phrase Backup</h4>
+                    <h4 className="font-bold text-neutral-800 text-xs truncate">Recovery phrase</h4>
                     <p className={`text-[10px] font-semibold ${hasPhrase ? 'text-brand-green-dark' : 'text-amber-600'}`}>
-                      {hasPhrase ? 'Offline Phrase Secured' : 'Backup Required'}
+                      {hasPhrase ? 'Backup saved' : 'Backup recommended'}
                     </p>
                   </div>
                 </div>
@@ -900,7 +900,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                       disabled={!isReady || enablingRecovery}
                       className="w-full mt-2.5 py-1.5 bg-neutral-900 hover:bg-black text-white text-[10px] font-black rounded-lg transition-colors shadow-sm"
                     >
-                      {enablingRecovery ? <Loader2 className="w-3 h-3 animate-spin mx-auto" aria-hidden="true" /> : 'Generate Backup'}
+                      {enablingRecovery ? <Loader2 className="w-3 h-3 animate-spin mx-auto" aria-hidden="true" /> : 'Create recovery phrase'}
                     </button>
                   ) : (
                     <button
@@ -908,7 +908,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                         e.stopPropagation();
                         if (await askConfirm({
                           title: "Regenerate your recovery phrase?",
-                          body: "This creates a NEW 24-word phrase and invalidates the old one. Make sure you write down the new phrase.",
+                          body: "This creates a new 24-word phrase and invalidates the old one. Write down the new phrase.",
                           confirmLabel: "Regenerate",
                           variant: "warning",
                         })) {
@@ -918,7 +918,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                       disabled={!isReady || enablingRecovery}
                       className="w-full mt-2.5 py-1.5 bg-white border border-brand-green/20 text-brand-green-dark hover:bg-brand-green/5 text-[10px] font-bold rounded-lg transition-colors"
                     >
-                      {enablingRecovery ? <Loader2 className="w-3 h-3 animate-spin mx-auto" aria-hidden="true" /> : 'Regenerate Phrase'}
+                      {enablingRecovery ? <Loader2 className="w-3 h-3 animate-spin mx-auto" aria-hidden="true" /> : 'Regenerate phrase'}
                     </button>
                   )}
                 </div>
@@ -951,7 +951,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                   }
                 `}>
                   <ShieldCheck className="w-5 h-5 md:w-6 md:h-6" aria-hidden="true" />
-                  <span className="text-[10px] font-black uppercase tracking-wide leading-tight mt-0.5 md:mt-1">Your Keys</span>
+                  <span className="text-[10px] font-black uppercase tracking-wide leading-tight mt-0.5 md:mt-1">Your keys</span>
                   <span className="text-[10px] opacity-85 leading-none mt-0.5 font-semibold hidden md:inline">
                     {recoveryStatus.isSealed ? 'Protected' : 'Action needed'}
                   </span>
@@ -1001,10 +1001,10 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                         </div>
                         <div className="flex-1 min-w-0 pr-6 text-left">
                           <h4 className="font-bold text-neutral-800 text-xs truncate">
-                            {device.decryptedDeviceName}{isCurrent ? ' (Current)' : ''}
+                            {device.decryptedDeviceName}{isCurrent ? ' (current)' : ''}
                           </h4>
                           <p className="text-[10px] text-neutral-600 font-semibold mt-0.5">
-                            {isCurrent ? 'Current Session' : 'Authorized device'}
+                            {isCurrent ? 'Current session' : 'Authorized device'}
                           </p>
                         </div>
                       </div>
@@ -1024,7 +1024,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                         disabled={!isReady}
                         data-testid="revoke-device-btn"
                         className="hidden md:flex absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-neutral-400 hover:text-brand-red hover:bg-red-50 rounded-lg transition-all"
-                        title="Revoke Access"
+                        title="Revoke access"
                         aria-label={`Revoke access for device ${device.decryptedDeviceName}`}
                       >
                         <XCircle size={15} aria-hidden="true" />
@@ -1071,9 +1071,9 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                         <Fingerprint size={20} aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
-                        <h3 id="passkey-modal-title" className="text-base font-black text-neutral-900 truncate">Biometric Passkey</h3>
+                        <h3 id="passkey-modal-title" className="text-base font-black text-neutral-900 truncate">Biometric passkey</h3>
                         <p className={`text-[10px] font-bold ${recoveryStatus.isSealed ? 'text-brand-green-dark' : 'text-red-600'}`}>
-                          {recoveryStatus.isSealed ? 'Linked & Synced' : 'Set up your passkey'}
+                          {recoveryStatus.isSealed ? 'Linked and synced' : 'Set up your passkey'}
                         </p>
                       </div>
                     </div>
@@ -1087,7 +1087,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                     </button>
                   </div>
                   <p className="text-neutral-500 text-xs mb-6 leading-relaxed font-medium">
-                    Passkeys use biometric verification (like Touch ID or Face ID) to cryptographically sync and authorize new devices without exposing your master identity keys.
+                    Passkeys use biometrics (like Touch ID or Face ID) to approve new devices and keep your keys private.
                   </p>
                   {!recoveryStatus.isSealed ? (
                     <button 
@@ -1098,11 +1098,11 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                       disabled={!isReady || enablingRecovery}
                       className="w-full py-3 bg-red-600 hover:bg-red-700 text-white text-xs font-black rounded-xl transition-colors shadow-sm animate-pulse flex items-center justify-center gap-2"
                     >
-                      {enablingRecovery ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : 'Enable Passkey'}
+                      {enablingRecovery ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : 'Enable passkey'}
                     </button>
                   ) : (
                     <div className="py-3 px-4 bg-brand-green/10 border border-brand-green/30 rounded-xl text-center backdrop-blur-sm">
-                      <span className="text-[10px] text-brand-green-dark font-black">Your passkey is fully active and protecting your identity.</span>
+                      <span className="text-[10px] text-brand-green-dark font-black">Your passkey is active.</span>
                     </div>
                   )}
                 </div>
@@ -1119,9 +1119,9 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                         <Key size={20} aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
-                        <h3 id="backup-modal-title" className="text-base font-black text-neutral-900 truncate">Recovery Phrase Backup</h3>
+                        <h3 id="backup-modal-title" className="text-base font-black text-neutral-900 truncate">Recovery phrase</h3>
                         <p className={`text-[10px] font-bold ${hasPhrase ? 'text-brand-green-dark' : 'text-amber-600'}`}>
-                          {hasPhrase ? 'Offline Phrase Secured' : 'Backup Required'}
+                          {hasPhrase ? 'Backup saved' : 'Backup recommended'}
                         </p>
                       </div>
                     </div>
@@ -1135,7 +1135,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                     </button>
                   </div>
                   <p className="text-neutral-500 text-xs mb-6 leading-relaxed font-medium">
-                    Your 24-word recovery phrase is an offline backup. Write these words on physical paper and store them in a secure physical vault or safe.
+                    Your 24-word recovery phrase is an offline backup. Write it on paper and store it somewhere safe.
                   </p>
                   {!hasPhrase ? (
                     <button 
@@ -1146,14 +1146,14 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                       disabled={!isReady || enablingRecovery}
                       className="w-full py-3 bg-neutral-900 hover:bg-black text-white text-xs font-black rounded-xl transition-colors shadow-sm flex items-center justify-center gap-2"
                     >
-                      {enablingRecovery ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : 'Generate Backup'}
+                      {enablingRecovery ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : 'Create recovery phrase'}
                     </button>
                   ) : (
                     <button
                       onClick={async () => {
                         if (await askConfirm({
                           title: "Regenerate your recovery phrase?",
-                          body: "This creates a NEW 24-word phrase and invalidates the old one. Make sure you write down the new phrase.",
+                          body: "This creates a new 24-word phrase and invalidates the old one. Write down the new phrase.",
                           confirmLabel: "Regenerate",
                           variant: "warning",
                         })) {
@@ -1164,7 +1164,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                       disabled={!isReady || enablingRecovery}
                       className="w-full py-3 bg-white border border-brand-green/20 text-brand-green-dark hover:bg-brand-green/5 text-xs font-black rounded-xl transition-colors flex items-center justify-center gap-2"
                     >
-                      {enablingRecovery ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : 'Regenerate Phrase'}
+                      {enablingRecovery ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : 'Regenerate phrase'}
                     </button>
                   )}
                 </div>
@@ -1179,9 +1179,12 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                         <Monitor size={20} aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
-                        <h3 id="devices-modal-title" className="text-base font-black text-neutral-900 truncate">Authorized Devices</h3>
+                        <h3 id="devices-modal-title" className="text-base font-black text-neutral-900 truncate">Authorized devices</h3>
                         <p className="text-[10px] font-bold text-neutral-600">
-                          {Object.keys(accountData?.devices || {}).length} sessions active
+                          {(() => {
+                            const count = Object.keys(accountData?.devices || {}).length;
+                            return `${count} ${count === 1 ? 'active session' : 'active sessions'}`;
+                          })()}
                         </p>
                       </div>
                     </div>
@@ -1214,10 +1217,10 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                             </div>
                             <div className="flex-1 min-w-0">
                               <h4 className="font-bold text-neutral-800 text-xs truncate">
-                                {device.decryptedDeviceName}{isCurrent ? ' (Current)' : ''}
+                                {device.decryptedDeviceName}{isCurrent ? ' (current)' : ''}
                               </h4>
                               <p className="text-[10px] text-neutral-600 font-semibold mt-0.5">
-                                {isCurrent ? 'Current Session' : 'Authorized device'}
+                                {isCurrent ? 'Current session' : 'Authorized device'}
                               </p>
                             </div>
                           </div>
@@ -1233,7 +1236,7 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                               disabled={!isReady}
                               data-testid="revoke-device-btn-modal"
                               className="focus-ring p-1.5 text-neutral-400 hover:text-brand-red hover:bg-red-50 rounded-lg transition-all flex-shrink-0"
-                              title="Revoke Access"
+                              title="Revoke access"
                               aria-label={`Revoke access for device ${device.decryptedDeviceName}`}
                             >
                               <XCircle size={16} aria-hidden="true" />
@@ -1257,9 +1260,9 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
         backdropClassName="fixed inset-0 z-[120] flex items-center justify-center p-6 backdrop-blur-xl bg-brand-charcoal/80 overflow-y-auto"
         className="bg-white rounded-[3rem] p-8 sm:p-12 max-w-2xl w-full shadow-2xl relative animate-pop-in"
       >
-            <h2 id="phrase-modal-title" className="text-3xl font-black text-neutral-900 mb-4">Your Recovery Phrase</h2>
+            <h2 id="phrase-modal-title" className="text-3xl font-black text-neutral-900 mb-4">Your recovery phrase</h2>
             <p className="text-neutral-600 mb-8 font-medium">
-              Write these 24 words down in order and store them in a secure, physical location.
+              Write these 24 words down in order and store them somewhere safe offline.
               <span className="text-brand-red font-bold"> Do not share this with anyone or save it online.</span>
             </p>
 
@@ -1279,14 +1282,14 @@ const unsubscribe = subscribeToUserKeystore(async (keystoreEntries) => {
                 className="focus-ring flex-1 px-8 py-4 bg-neutral-100 text-neutral-600 rounded-2xl font-black hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {copied ? <CheckCircle2 size={20} className="text-brand-green" aria-hidden="true" /> : <Clipboard size={20} aria-hidden="true" />}
-                {copied ? "Copied!" : "Copy to Clipboard"}
+                {copied ? "Copied!" : "Copy to clipboard"}
               </button>
               <button
                 onClick={() => setShowPhraseModal(false)}
                 disabled={!isReady}
                 className="focus-ring flex-1 px-8 py-4 bg-brand-green text-white rounded-2xl font-black hover:bg-brand-green-dark transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
               >
-                I've Saved It
+                I've saved it
               </button>
             </div>
             {/* Copy-success live region (announced to assistive tech). */}

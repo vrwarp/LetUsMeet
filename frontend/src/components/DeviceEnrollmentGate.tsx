@@ -30,7 +30,7 @@ export default function DeviceEnrollmentGate({ children }: DeviceEnrollmentGateP
     } catch (err) {
       setEnrollmentState('error');
       if (err instanceof DOMException && err.name === 'NotAllowedError') {
-        setErrorMessage("Passkey setup was canceled. You'll need one to keep your polls encrypted — tap to try again.");
+        setErrorMessage("Passkey setup was canceled. You'll need one to keep your polls encrypted. Try again when you're ready.");
       } else {
         setErrorMessage("We couldn't reach your device's security features. Please try again.");
       }
@@ -64,7 +64,7 @@ export default function DeviceEnrollmentGate({ children }: DeviceEnrollmentGateP
             <div className="w-full relative aspect-[2.3] sm:aspect-[1.8] flex items-end justify-center bg-white/40 border-b border-neutral-100 px-4 pt-4 pb-0 overflow-hidden">
               <img
                 src={dataGardenImg}
-                alt="Secure Account Illustration"
+                alt=""
                 width={965}
                 height={633}
                 loading="lazy"
@@ -78,7 +78,7 @@ export default function DeviceEnrollmentGate({ children }: DeviceEnrollmentGateP
               </h2>
 
               <p className="text-neutral-500 text-xs sm:text-sm font-medium mt-3 sm:mt-4 leading-relaxed max-w-sm">
-                Your polls are encrypted so only you and your group can read them — not even we can. Set up a passkey with this device's Touch ID, Face ID, or screen lock to keep them safe.
+                Your polls are encrypted so only you and your group can read them, not even us. Set up a passkey with this device's Touch ID, Face ID, or screen lock to protect them.
               </p>
 
               <Link
@@ -103,7 +103,7 @@ export default function DeviceEnrollmentGate({ children }: DeviceEnrollmentGateP
                   {enrollmentState === 'prompting' ? (
                     <>
                       <Loader2 className="animate-spin" size={18} />
-                      Waiting for device...
+                      Waiting for device…
                     </>
                   ) : (
                     "Set up my passkey"
@@ -116,7 +116,7 @@ export default function DeviceEnrollmentGate({ children }: DeviceEnrollmentGateP
                   onClick={async () => {
                     if (await askConfirm({
                       title: "Delete your account?",
-                      body: "This permanently deletes your account and all your access keys. You'll lose access to all your encrypted polls. This can't be undone.",
+                      body: "This permanently deletes your account and erases your access to every poll you've created or joined. This can't be undone.",
                       confirmLabel: "Delete account",
                       variant: "danger",
                     })) {

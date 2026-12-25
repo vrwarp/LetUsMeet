@@ -64,7 +64,7 @@ export function friendlyStatus(status: string): string {
     case "Synced":
       return "Up to date";
     case "Network connection lost.":
-      return "Trouble connecting — we'll keep trying…";
+      return "Trouble connecting. We'll keep trying…";
     default:
       return status;
   }

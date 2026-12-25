@@ -41,7 +41,7 @@ export default function ErrorState({
         </Button>
         <Link to="/" className={buttonClasses("secondary", "lg")}>
           <Home className="w-5 h-5" aria-hidden="true" />
-          Go home
+          Back to home
         </Link>
       </div>
     </div>

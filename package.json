@@ -9,7 +9,7 @@
     "frontend",
     "functions"
   ],
-  "description": "",
+  "description": "Client-side zero-knowledge group scheduling app.",
   "homepage": "https://github.com/vrwarp/LetUsMeet#readme",
   "bugs": {
     "url": "https://github.com/vrwarp/LetUsMeet/issues"

@@ -4,7 +4,7 @@ import { setupWebAuthn } from './helpers/webauthn-helper';
 import { mockGoogleSignIn, clickSetupSecureAccess } from './helpers/auth-helper';
 
 async function waitForDashboardReady(page: Page) {
-  await expect(page.getByText('Loading your polls...')).not.toBeVisible({ timeout: 150000 });
+  await expect(page.getByText('Loading your polls…')).not.toBeVisible({ timeout: 150000 });
   await expect(page.getByTestId('dashboard-title')).toBeVisible({ timeout: 15000 });
 }
 
@@ -132,7 +132,7 @@ test.describe('Device Management & Recovery', () => {
 
     if (isMobile) {
       // Mobile: tap device node to open the Authorized Devices modal, then revoke from there
-      const deviceNode = sponsorPage.getByTestId('device-item').filter({ hasNotText: '(Current)' });
+      const deviceNode = sponsorPage.getByTestId('device-item').filter({ hasNotText: '(current)' });
       await expect(deviceNode).toBeVisible({ timeout: 15000 });
       await deviceNode.tap();
 
@@ -145,7 +145,7 @@ test.describe('Device Management & Recovery', () => {
       await sponsorPage.getByTestId('confirm-dialog-confirm').click();
     } else {
       // Desktop: revoke button is directly visible on the device item card
-      const deviceItem = sponsorPage.getByTestId('device-item').filter({ hasNotText: '(Current)' });
+      const deviceItem = sponsorPage.getByTestId('device-item').filter({ hasNotText: '(current)' });
       await expect(deviceItem).toBeVisible({ timeout: 15000 });
 
       // Revoke opens a styled confirm dialog; confirm it.

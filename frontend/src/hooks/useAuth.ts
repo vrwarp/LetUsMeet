@@ -134,7 +134,7 @@ export function useAuth() {
     if (isEmbeddedBrowser()) {
       const proceed = await askConfirm({
         title: "Sign-in may not work in this app",
-        body: "It looks like you opened this inside another app (like Instagram or Messenger), where Google sign-in is usually blocked. For the best experience, open this page in Safari or Chrome — or try anyway.",
+        body: "It looks like you opened this inside another app (like Instagram or Messenger), where Google sign-in is usually blocked. Open this page in Safari or Chrome instead, or try signing in here anyway.",
         confirmLabel: "Try anyway",
         cancelLabel: "Cancel",
         variant: "warning",

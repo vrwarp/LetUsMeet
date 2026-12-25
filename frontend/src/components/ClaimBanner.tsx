@@ -119,7 +119,7 @@ export default function ClaimBanner() {
         <div>
           <h2 className="font-bold text-neutral-900 text-sm">You're the organizer of this poll</h2>
           <p className="text-xs text-neutral-600 leading-relaxed mt-1">
-            Save your organizer access so you can manage this poll later. Please choose one of the options on the right to secure your access.
+            Save your organizer access so you can manage this poll later.
           </p>
         </div>
       </div>
@@ -134,10 +134,10 @@ export default function ClaimBanner() {
             className="focus-ring w-full bg-brand-red text-white font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-brand-red-dark transition-all shadow-sm active:scale-95 text-center cursor-pointer inline-flex items-center justify-center gap-1.5"
           >
             <Share2 size={14} />
-            {copiedShareLink ? "Copied Link!" : "Copy link to share"}
+            {copiedShareLink ? "Link copied!" : "Copy link to share"}
           </button>
           <p className="text-[10px] text-neutral-600 font-medium leading-normal">
-            Share this so people can vote. It doesn't include your organizer access.
+            Share this so people can respond. It doesn't include your organizer access.
           </p>
         </div>
 
@@ -149,7 +149,7 @@ export default function ClaimBanner() {
             disabled={isClaiming}
             className="focus-ring w-full bg-white text-brand-red border border-brand-red/20 font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-brand-red-light transition-all active:scale-95 text-center cursor-pointer"
           >
-            {isClaiming ? "Adding..." : "Add to My Dashboard"}
+            {isClaiming ? "Adding…" : "Add to my dashboard"}
           </button>
           <p className="text-[10px] text-neutral-600 font-medium leading-normal">
             Requires Google sign-in to sync securely across all your devices.
@@ -173,11 +173,11 @@ export default function ClaimBanner() {
               }}
               className="focus-ring w-full bg-white text-neutral-600 border border-neutral-200 font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-neutral-50 transition-all active:scale-95 text-center cursor-pointer"
             >
-              {copiedAdminLink ? "Copied Link!" : "Copy private organizer link"}
+              {copiedAdminLink ? "Link copied!" : "Copy private organizer link"}
             </button>
             <p className="text-[10px] text-brand-red font-semibold leading-normal font-sans inline-flex items-start gap-1">
               <ShieldAlert size={12} className="flex-shrink-0 mt-0.5" />
-              <span>Keep this private — anyone with it can manage or finalize this poll.</span>
+              <span>Keep this private. Anyone with it can edit this poll or confirm a time.</span>
             </p>
           </div>
         )}

@@ -7,8 +7,8 @@ dev workflow see [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 ## Product in one paragraph
 
 LetUsMeet is a real-time, **client-side zero-knowledge** group-scheduling app.
-An organizer creates a poll (either **Exact Times** — specific dated slots — or
-**Flexible Windows** — fuzzy ranges), shares a link, participants submit
+An organizer creates a poll (either **Exact Times** (specific dated slots) or
+**Flexible Windows** (broad time ranges)), shares a link, participants submit
 availability **responses**, and the organizer **confirms** a final time. All
 poll content and responses are encrypted in the browser before reaching
 Firestore; the server stores only opaque ciphertext and structural metadata.

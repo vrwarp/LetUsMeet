@@ -55,15 +55,15 @@ export const extractTimeSlots = onCall(
   { secrets: [appConfig], maxInstances: 10 },
   async (request) => {
     if (!request.auth) {
-      throw new HttpsError("unauthenticated", "Please sign in to use AI slot extraction.");
+      throw new HttpsError("unauthenticated", "Sign in to add times with AI.");
     }
 
     const userQuery = request.data?.query;
     if (typeof userQuery !== "string" || userQuery.trim().length === 0) {
-      throw new HttpsError("invalid-argument", "A non-empty 'query' string is required.");
+      throw new HttpsError("invalid-argument", "Enter a description of your availability first.");
     }
     if (userQuery.length > 2000) {
-      throw new HttpsError("invalid-argument", "Query is too long (max 2000 characters).");
+      throw new HttpsError("invalid-argument", "Your description is too long (maximum 2,000 characters).");
     }
 
     const cfg = appConfig.value() as unknown as AppConfig;
@@ -86,7 +86,7 @@ export const extractTimeSlots = onCall(
     } catch (error: unknown) {
       if (error instanceof HttpsError) throw error;
       console.error("AI Generation Error (extractTimeSlots):", error);
-      throw new HttpsError("internal", "We couldn't parse the AI response. Please try again.");
+      throw new HttpsError("internal", "We couldn't read those times. Please try again.");
     }
   }
 );
@@ -98,15 +98,15 @@ export const extractFuzzySlots = onCall(
   { secrets: [appConfig], maxInstances: 10 },
   async (request) => {
     if (!request.auth) {
-      throw new HttpsError("unauthenticated", "Please sign in to use AI slot extraction.");
+      throw new HttpsError("unauthenticated", "Sign in to add times with AI.");
     }
 
     const userQuery = request.data?.query;
     if (typeof userQuery !== "string" || userQuery.trim().length === 0) {
-      throw new HttpsError("invalid-argument", "A non-empty 'query' string is required.");
+      throw new HttpsError("invalid-argument", "Enter a description of your availability first.");
     }
     if (userQuery.length > 2000) {
-      throw new HttpsError("invalid-argument", "Query is too long (max 2000 characters).");
+      throw new HttpsError("invalid-argument", "Your description is too long (maximum 2,000 characters).");
     }
 
     const cfg = appConfig.value() as unknown as AppConfig;
@@ -129,7 +129,7 @@ export const extractFuzzySlots = onCall(
     } catch (error: unknown) {
       if (error instanceof HttpsError) throw error;
       console.error("AI Generation Error (extractFuzzySlots):", error);
-      throw new HttpsError("internal", "We couldn't parse the AI response. Please try again.");
+      throw new HttpsError("internal", "We couldn't read those times. Please try again.");
     }
   }
 );
@@ -141,7 +141,7 @@ export const extractFuzzySlots = onCall(
  */
 export const deleteUserAccount = onCall(async (request) => {
   if (!request.auth) {
-    throw new HttpsError("unauthenticated", "Must be signed in to delete account.");
+    throw new HttpsError("unauthenticated", "You must be signed in to delete your account.");
   }
 
   const uid = request.auth.uid;
@@ -162,7 +162,7 @@ export const deleteUserAccount = onCall(async (request) => {
     return { success: true };
   } catch (error) {
     logger.error("Account Deletion Error:", error);
-    throw new HttpsError("internal", "An error occurred during account deletion.");
+    throw new HttpsError("internal", "We couldn't delete your account. Please try again.");
   }
 });
 

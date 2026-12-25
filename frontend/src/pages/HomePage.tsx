@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
 import heroImg from "@/assets/hero-transparent.webp";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 export default function HomePage() {
+  useDocumentTitle("LetUsMeet — Private group scheduling");
+
   return (
     <div className="flex flex-col min-h-[calc(100vh-80px)]">
       {/* Hero Section */}
@@ -12,7 +15,7 @@ export default function HomePage() {
           <Link to="/create" className="max-w-md w-full flex flex-col items-center gap-4 group/hero hover:scale-[1.02] transition-transform duration-500">
             <img
               src={heroImg}
-              alt="LetUsMeet Mascot"
+              alt="LetUsMeet mascot"
               width={1325}
               height={1378}
               className="w-full max-w-[280px] sm:max-w-[400px] h-auto drop-shadow-2xl animate-bounce-subtle"
@@ -32,14 +35,14 @@ export default function HomePage() {
                 data-testid="create-poll-btn"
                 className="inline-flex items-center justify-center bg-[#5B8C3A] hover:bg-[#4A722F] text-white font-display font-bold text-xl sm:text-2xl px-10 py-5 rounded-2xl transition-all shadow-xl hover:scale-105 active:scale-95 w-full sm:w-auto focus-ring"
               >
-                Start a Poll
+                Create a poll
               </Link>
               <Link
                 to="/privacy"
                 className="inline-flex items-center gap-1.5 text-xs text-neutral-100 hover:text-white font-medium transition-colors mt-2"
               >
                 <ShieldCheck size={14} className="text-[#A2D381] flex-shrink-0" />
-                <span>Zero-knowledge. Learn more.</span>
+                <span>Zero-knowledge privacy. Learn more.</span>
               </Link>
             </div>
           </div>

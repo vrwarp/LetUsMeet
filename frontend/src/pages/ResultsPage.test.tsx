@@ -79,7 +79,7 @@ describe('ResultsPage', () => {
     expect(screen.getByText(/1 response/i)).toBeInTheDocument();
     
     // Check vote counts
-    const row = screen.getByText('TOTAL').closest('tr');
+    const row = screen.getByText('Total').closest('tr');
     expect(row).toHaveTextContent('1');
   });
 
@@ -159,7 +159,7 @@ describe('ResultsPage', () => {
     });
 
     renderPage();
-    expect(await screen.findByText('LEADING TIME')).toBeInTheDocument();
+    expect(await screen.findByText('Leading time')).toBeInTheDocument();
   });
 
   it('shows a soft "Not enough responses yet" state with fewer than 2 responses', async () => {
@@ -187,7 +187,7 @@ describe('ResultsPage', () => {
 
     renderPage();
     expect(await screen.findByText('Not enough responses yet')).toBeInTheDocument();
-    expect(screen.queryByText('LEADING TIME')).not.toBeInTheDocument();
+    expect(screen.queryByText('Leading time')).not.toBeInTheDocument();
   });
 
   it('safely constructs mailto link when emailing participants', async () => {
@@ -295,7 +295,7 @@ describe('ResultsPage', () => {
     finalizeBtn.click();
 
     const dialog = await screen.findByRole('alertdialog');
-    expect(dialog).toHaveTextContent(/close voting for everyone/i);
+    expect(dialog).toHaveTextContent(/Participants won't be able to respond after you confirm/i);
 
     // Cancel: finalize must NOT be dispatched and the dialog closes.
     screen.getByRole('button', { name: /^Cancel$/i }).click();
@@ -386,7 +386,7 @@ describe('ResultsPage', () => {
     expect(shareButton).toBeInTheDocument();
     shareButton.click();
 
-    expect(await screen.findByText('Share this Poll')).toBeInTheDocument();
+    expect(await screen.findByText('Share this poll')).toBeInTheDocument();
     expect(await screen.findByText('Which link would you like to copy?')).toBeInTheDocument();
 
     const pollLinkBtn = screen.getByTestId('share-poll-link-btn');
